@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة بنك اختبارات ريض 107 | MATH 107 Interactive Exam Bank</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f294a;
+      --accent: #0f766e;
+      --paper: #f8fafc;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper);
+      color: #0f172a;
+    }
+    .ltr-math {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0f294a;
+    }
+    .katex {
+      font-size: 1.08em;
+      color: #0f294a;
+    }
+    .choice-btn .katex {
+      color: #1e3a8a;
+    }
+    .choice-btn.selected .katex {
+      color: #0f294a;
+    }
+    .choice-btn.correct-choice .katex {
+      color: #065f46;
+    }
+    .choice-btn.wrong-choice .katex {
+      color: #991b1b;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px rgba(15, 41, 74, 0.04);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="nav-brand-btn" class="flex items-center gap-3 text-right focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0f294a] to-[#0f766e] text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          107
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-slate-900 text-sm sm:text-base">بنك اختبارات ريض 107</div>
+          <div class="text-[11px] sm:text-xs text-slate-500 flex items-center gap-1.5">
+            <span>جامعة الملك سعود</span>
+            <span class="text-slate-300">•</span>
+            <span class="text-emerald-700 font-semibold">لاقرانج محذوف ✓</span>
+          </div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1 sm:gap-2">
+        <button data-nav="home" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>الاختبارات</span>
+        </button>
+        <button data-nav="quick" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>سؤال عشوائي</span>
+        </button>
+        <button data-nav="history" class="nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>سجلّي</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"></main>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
+      <div class="flex items-start gap-3 mb-4">
+        <div id="modal-icon-wrap" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">تأكيد تسليم الاختبار</h3>
+          <p id="modal-body" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2 mt-6">
+        <button id="modal-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">إلغاء</button>
+        <button id="modal-confirm-btn" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-[#0f294a] hover:bg-[#163a66] transition">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold fade-in"></div>
+
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>منصة ريض 107 التفاعلية (MATH 107: Vectors &amp; Matrices) — الأسئلة بالإنجليزية والشرح بالعربية</span>
+      <span>المنهج المشمول: الفصول 1 إلى 6 (مضاعفات لاقرانج محذوفة بالكامل)</span>
+    </div>
+  </footer>
+
+<script>
+// ============================================================================
+// 1. CURRICULUM METADATA (Chapters 1 - 6, Lagrange Multipliers EXCLUDED)
+// ============================================================================
+const CHAPTERS = [
+  { id: 1, nameAr: 'الفصل 1: الأنظمة الخطية والصف المختزل', nameEn: 'Ch. 1 — Linear Systems', color: '#2563eb' },
+  { id: 2, nameAr: 'الفصل 2: جبر المصفوفات والمعكوس', nameEn: 'Ch. 2 — Matrices & Inverse', color: '#7c3aed' },
+  { id: 3, nameAr: 'الفصل 3: المحددات وقاعدة كرامر', nameEn: 'Ch. 3 — Determinants & Cramer', color: '#0891b2' },
+  { id: 4, nameAr: 'الفصل 4: المتجهات والخطوط والمستويات والسطوح', nameEn: 'Ch. 4 — Vectors, Lines & Surfaces', color: '#059669' },
+  { id: 5, nameAr: 'الفصل 5: الدوال المتجهة والانحناء', nameEn: 'Ch. 5 — Vector Functions & Curvature', color: '#d97706' },
+  { id: 6, nameAr: 'الفصل 6: دوال عدة متغيرات (بدون لاقرانج)', nameEn: 'Ch. 6 — Multivariable Calculus', color: '#dc2626' }
+];
+
+const DIFF_LABELS = {
+  easy: { ar: 'سهل', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  medium: { ar: 'متوسط', badge: 'bg-amber-50 text-amber-700 border-amber-200' },
+  hard: { ar: 'صعب', badge: 'bg-rose-50 text-rose-700 border-rose-200' }
+};
+
+// ============================================================================
+// 2. CERTIFIED QUESTION BANK (60 Questions from Math107_Mcq_Bank.pdf,
+//    with Q60 Lagrange replaced by Ch. 6 Local Extrema from Alfahad Lectures)
+// ============================================================================
+const CERTIFIED_BANK = [
+  // ---------- UNIT 1: EASY (Q1 - Q20) ----------
+  {
+    id: 'B01', chapter: 1, topic: 'Linear Systems', diff: 'easy',
+    prompt: 'Which of the following is the augmented matrix $[A : b]$ for the linear system $\\begin{cases} 2x - y + 3z = 5 \\\\ x + 4z = -1 \\end{cases}$ ?',
+    options: [
+      '$\\begin{bmatrix} 2 & -1 & 3 & 5 \\\\ 1 & 0 & 4 & -1 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 2 & -1 & 3 \\\\ 1 & 0 & 4 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 2 & 1 & 3 & 5 \\\\ 1 & 0 & 4 & -1 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 2 & -1 & 3 & 5 \\\\ 1 & 4 & 0 & -1 \\end{bmatrix}$'
+    ],
+    answer: 0,
+    explanationAr: 'في المعادلة الثانية لا يوجد الحد $y$، لذلك نضع معامله $0$ في العمود الثاني، ونضيف عمود الثوابت $[5, -1]^T$ في النهاية لتكوين المصفوفة الموسّعة $[A : b]$.'
+  },
+  {
+    id: 'B02', chapter: 1, topic: 'Row Echelon Form (RREF)', diff: 'easy',
+    prompt: 'Which of the following matrices is in **Reduced Row Echelon Form (RREF)**?',
+    options: [
+      '$\\begin{bmatrix} 1 & 0 & 0 & 3 \\\\ 0 & 0 & 0 & 0 \\\\ 0 & 1 & 0 & 2 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 1 & 2 & 0 & 3 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 1 & 1 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 1 & 0 & 0 & 3 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 1 & 1 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 1 & 0 & 0 & 3 \\\\ 0 & 2 & 0 & 4 \\\\ 0 & 0 & 1 & 1 \\end{bmatrix}$'
+    ],
+    answer: 2,
+    explanationAr: 'الشكل الصفي المختزل (RREF) يشترط أن تكون جميع العناصر الرائدة تساوي $1$، وجميع العناصر فوق وتحت كل عنصر رائد أصفار، وأن تكون الصفوف الصفرية في الأسفل. الخيار (C) فقط يحقق جميع الشروط.'
+  },
+  {
+    id: 'B03', chapter: 1, topic: 'Consistency Conditions', diff: 'easy',
+    prompt: 'Suppose the augmented matrix of a linear system reduces to $$\\begin{bmatrix} 1 & 2 & -1 & 4 \\\\ 0 & 1 & 3 & -2 \\\\ 0 & 0 & 0 & 5 \\end{bmatrix}.$$ How many solutions does the system have?',
+    options: [
+      'Infinitely many solutions',
+      'Exactly one solution',
+      'No solution (inconsistent)',
+      'Two solutions'
+    ],
+    answer: 2,
+    explanationAr: 'الصف الأخير يمثل المعادلة $0x + 0y + 0z = 5$ أي $0 = 5$ وهذا تناقض مستحيل؛ إذن النظام متناقض وليس له حل.'
+  },
+  {
+    id: 'B04', chapter: 1, topic: 'Homogeneous Systems', diff: 'easy',
+    prompt: 'Which statement is always true for any homogeneous linear system $AX = 0$?',
+    options: [
+      'It always has infinitely many solutions.',
+      'It has no solution.',
+      'It has only the trivial solution $X = 0$.',
+      'It is always consistent and has at least the trivial solution $X = 0$.'
+    ],
+    answer: 3,
+    explanationAr: 'أي نظام متجانس $AX = 0$ يكون دائماً متسقاً (له حل) لأن الحل الصفري التافه $X = 0$ يحقق المعادلة دائماً.'
+  },
+  {
+    id: 'B05', chapter: 2, topic: 'Matrix Transpose', diff: 'easy',
+    prompt: 'If $A = \\begin{bmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{bmatrix}$, what is the transpose $A^t$?',
+    options: [
+      '$\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\\\ 5 & 6 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 4 & 5 & 6 \\\\ 1 & 2 & 3 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 1 & 4 \\\\ 2 & 5 \\\\ 3 & 6 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 6 & 5 & 4 \\\\ 3 & 2 & 1 \\end{bmatrix}$'
+    ],
+    answer: 2,
+    explanationAr: 'لإيجاد منقول المصفوفة $A^t$ نبدل الصفوف بالأعمدة، فيصبح الصف الأول $[1, 2, 3]$ هو العمود الأول والصف الثاني $[4, 5, 6]$ هو العمود الثاني.'
+  },
+  {
+    id: 'B06', chapter: 2, topic: 'Matrix Operations', diff: 'easy',
+    prompt: 'Given $A = \\begin{bmatrix} 2 & 1 \\\\ 3 & 4 \\end{bmatrix}$ and $B = \\begin{bmatrix} 1 & -1 \\\\ 2 & 5 \\end{bmatrix}$, find $2A - B$.',
+    options: [
+      '$\\begin{bmatrix} 1 & 2 \\\\ 1 & -1 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 3 & 3 \\\\ 4 & 3 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 5 & 1 \\\\ 8 & 13 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 3 & 1 \\\\ 4 & 3 \\end{bmatrix}$'
+    ],
+    answer: 1,
+    explanationAr: 'نضرب $A$ في $2$ لنحصل على $\\begin{bmatrix} 4 & 2 \\\\ 6 & 8 \\end{bmatrix}$ ثم نطرح $B$: $(4-1, 2-(-1)) = (3, 3)$ و $(6-2, 8-5) = (4, 3)$.'
+  },
+  {
+    id: 'B07', chapter: 2, topic: 'Inverse of a 2x2 Matrix', diff: 'easy',
+    prompt: 'Find the inverse $A^{-1}$ of the matrix $A = \\begin{bmatrix} 3 & 2 \\\\ 4 & 5 \\end{bmatrix}$.',
+    options: [
+      '$\\frac{1}{23}\\begin{bmatrix} 5 & -2 \\\\ -4 & 3 \\end{bmatrix}$',
+      '$\\frac{1}{7}\\begin{bmatrix} 5 & -2 \\\\ -4 & 3 \\end{bmatrix}$',
+      '$\\frac{1}{7}\\begin{bmatrix} 5 & 2 \\\\ 4 & 3 \\end{bmatrix}$',
+      '$\\frac{1}{7}\\begin{bmatrix} 3 & -2 \\\\ -4 & 5 \\end{bmatrix}$'
+    ],
+    answer: 1,
+    explanationAr: 'نحسب المحدد: $ad - bc = (3)(5) - (2)(4) = 15 - 8 = 7$. ثم نبدل عناصر القطر الرئيسي $(3,5)$ ونعكس إشارات القطر الثانوي لنحصل على الخيار (B).'
+  },
+  {
+    id: 'B08', chapter: 3, topic: 'Determinants', diff: 'easy',
+    prompt: 'Evaluate $\\det(A)$ where $A = \\begin{bmatrix} 4 & -3 \\\\ 2 & 5 \\end{bmatrix}$.',
+    options: ['$-26$', '$14$', '$20$', '$26$'],
+    answer: 3,
+    explanationAr: 'محدد مصفوفة $2\\times 2$ هو $ad - bc = (4)(5) - (-3)(2) = 20 + 6 = 26$.'
+  },
+  {
+    id: 'B09', chapter: 3, topic: 'Determinant Properties', diff: 'easy',
+    prompt: 'If $A$ is a $3 \\times 3$ matrix with $\\det(A) = 4$, what is $\\det(2A)$?',
+    options: ['$12$', '$32$', '$16$', '$8$'],
+    answer: 1,
+    explanationAr: 'من خواص المحددات: $\\det(kA) = k^n \\det(A)$ حيث $n = 3$ رتبة المصفوفة. إذن $\\det(2A) = 2^3 \\cdot 4 = 8 \\times 4 = 32$.'
+  },
+  {
+    id: 'B10', chapter: 3, topic: "Cramer's Rule", diff: 'easy',
+    prompt: "For the system $\\begin{cases} 2x + y = 5 \\\\ x - y = 1 \\end{cases}$, using Cramer's rule $x = \\frac{\\det(A_1)}{\\det(A)}$, what is $\\det(A_1)$?",
+    options: ['$6$', '$4$', '$-6$', '$-4$'],
+    answer: 2,
+    explanationAr: 'لإيجاد $A_1$ نستبدل العمود الأول بعمود الثوابت: $A_1 = \\begin{bmatrix} 5 & 1 \\\\ 1 & -1 \\end{bmatrix}$، ومحددها هو $(5)(-1) - (1)(1) = -5 - 1 = -6$.'
+  },
+  {
+    id: 'B11', chapter: 4, topic: 'Vectors in 3D', diff: 'easy',
+    prompt: 'Given points $P(1, -2, 3)$ and $Q(4, 0, -1)$, find the vector $\\overrightarrow{PQ}$.',
+    options: [
+      '$\\langle 5, -2, 2 \\rangle$',
+      '$\\langle 3, 2, -4 \\rangle$',
+      '$\\langle -3, -2, 4 \\rangle$',
+      '$\\langle 3, -2, -4 \\rangle$'
+    ],
+    answer: 1,
+    explanationAr: 'المتجه $\\overrightarrow{PQ} = Q - P = \\langle 4-1,\\; 0-(-2),\\; -1-3 \\rangle = \\langle 3, 2, -4 \\rangle$.'
+  },
+  {
+    id: 'B12', chapter: 4, topic: 'Dot Product & Orthogonality', diff: 'easy',
+    prompt: 'For what value of $k$ are the vectors $\\mathbf{a} = \\langle 2, -1, 3 \\rangle$ and $\\mathbf{b} = \\langle 4, k, -2 \\rangle$ orthogonal?',
+    options: ['$k = 2$', '$k = 14$', '$k = 0$', '$k = -2$'],
+    answer: 0,
+    explanationAr: 'يتعامد المتجهان إذا كان الضرب القياسي يساوي صفراً: $\\mathbf{a}\\cdot\\mathbf{b} = 2(4) + (-1)(k) + 3(-2) = 8 - k - 6 = 0 \\implies k = 2$.'
+  },
+  {
+    id: 'B13', chapter: 4, topic: 'Cross Product of Unit Vectors', diff: 'easy',
+    prompt: 'Find $\\mathbf{i} \\times \\mathbf{j} + \\mathbf{j} \\times \\mathbf{k}$.',
+    options: ['$-\\mathbf{k} - \\mathbf{i}$', '$0$', '$\\mathbf{k} + \\mathbf{i}$', '$2\\mathbf{j}$'],
+    answer: 2,
+    explanationAr: 'وفق قاعدة اليد اليمنى للمتجهات الأساسية: $\\mathbf{i} \\times \\mathbf{j} = \\mathbf{k}$ و $\\mathbf{j} \\times \\mathbf{k} = \\mathbf{i}$، إذن المجموع هو $\\mathbf{k} + \\mathbf{i}$.'
+  },
+  {
+    id: 'B14', chapter: 4, topic: 'Equations of Lines', diff: 'easy',
+    prompt: 'Find the parametric equations of the line passing through $P(4, 3, 2)$ and parallel to $\\mathbf{a} = \\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k}$.',
+    options: [
+      '$x = 1 + 4t,\\; y = 2 + 3t,\\; z = 3 + 2t$',
+      '$x = 4t,\\; y = 6t,\\; z = 6t$',
+      '$x = 4 + t,\\; y = 3 + 2t,\\; z = 2 + 3t$',
+      '$x = 4 - t,\\; y = 3 - 2t,\\; z = 2 - 3t$'
+    ],
+    answer: 2,
+    explanationAr: 'المعادلات البارامترية للمستقيم هي $x = x_1 + a_1 t$, $y = y_1 + a_2 t$, $z = z_1 + a_3 t$. بالتعويض بالنقطة $(4,3,2)$ والمتجه $\\langle 1,2,3 \\rangle$ نحصل على الخيار (C).'
+  },
+  {
+    id: 'B15', chapter: 4, topic: 'Equations of Planes', diff: 'easy',
+    prompt: 'Find an equation of the plane through $P(1, -2, 3)$ with normal vector $\\mathbf{n} = \\langle 2, -5, 4 \\rangle$.',
+    options: [
+      '$2x - 5y + 4z = -24$',
+      '$2x - 5y + 4z = 0$',
+      '$2x - 5y + 4z = 24$',
+      '$x - 2y + 3z = 24$'
+    ],
+    answer: 2,
+    explanationAr: 'معادلة المستوى: $2(x-1) - 5(y+2) + 4(z-3) = 0 \\implies 2x - 5y + 4z - 2 - 10 - 12 = 0 \\implies 2x - 5y + 4z = 24$.'
+  },
+  {
+    id: 'B16', chapter: 4, topic: 'Quadric Surfaces', diff: 'easy',
+    prompt: 'Identify the quadric surface given by $\\dfrac{x^2}{4} + \\dfrac{y^2}{9} + \\dfrac{z^2}{16} = 1$.',
+    options: ['Paraboloid', 'Cone', 'Hyperboloid of one sheet', 'Ellipsoid'],
+    answer: 3,
+    explanationAr: 'جميع الحدود التربيعية الثلاثة موجبة ومجموعها يساوي $1$؛ وهذه هي الصورة القياسية للسطح الناقصي (Ellipsoid).'
+  },
+  {
+    id: 'B17', chapter: 5, topic: 'Vector-Valued Functions', diff: 'easy',
+    prompt: 'Find the domain of $\\mathbf{r}(t) = (3 + 2t)\\mathbf{i} + \\sqrt{1 - t}\\,\\mathbf{j} + t^2\\mathbf{k}$.',
+    options: ['$(-\\infty, 1)$', '$(-\\infty, \\infty)$', '$(-\\infty, 1]$', '$[1, \\infty)$'],
+    answer: 2,
+    explanationAr: 'مجال الدالة المتجهة هو تقاطع مجالات مركباتها. الشرط الوحيد هو ما تحت الجذر التربيعي: $1 - t \\ge 0 \\implies t \\le 1$، أي $(-\\infty, 1]$.'
+  },
+  {
+    id: 'B18', chapter: 5, topic: 'Velocity & Motion', diff: 'easy',
+    prompt: 'If $\\mathbf{r}(t) = \\langle t, t^3, 2t^2 \\rangle$, what is the velocity vector $\\mathbf{v}(t)$ at $t = 1$?',
+    options: [
+      '$\\langle 0, 6, 4 \\rangle$',
+      '$\\langle 1, 1, 2 \\rangle$',
+      '$\\langle 1, 3, 4 \\rangle$',
+      '$\\langle 1, 6, 4 \\rangle$'
+    ],
+    answer: 2,
+    explanationAr: 'متجه السرعة هو المشتقة الأولى: $\\mathbf{v}(t) = \\mathbf{r}\'(t) = \\langle 1, 3t^2, 4t \\rangle$. عند $t = 1$ نجد $\\mathbf{v}(1) = \\langle 1, 3, 4 \\rangle$.'
+  },
+  {
+    id: 'B19', chapter: 6, topic: 'Partial Derivatives', diff: 'easy',
+    prompt: 'If $f(x, y) = 3x^4 y^3 - 4x^2 + 4y^3 + 5$, find $f_x(x, y)$.',
+    options: [
+      '$12x^3 y^3 - 8x$',
+      '$12x^3 - 8x$',
+      '$9x^4 y^2 + 12y^2$',
+      '$12x^3 y^3 - 8x + 12y^2$'
+    ],
+    answer: 0,
+    explanationAr: 'عند الاشتقاق الجزئي بالنسبة إلى $x$ نعامل $y$ كثابت، فتصبح مشتقة $3x^4 y^3$ هي $12x^3 y^3$ ومشتقة $-4x^2$ هي $-8x$ وتختفي الحدود الثابتة بالنسبة لـ $x$.'
+  },
+  {
+    id: 'B20', chapter: 6, topic: 'Gradient Vector', diff: 'easy',
+    prompt: 'Find the gradient $\\nabla f(x, y, z)$ of $f(x, y, z) = yz^3 - 2x^2$ at $P(2, -3, 1)$.',
+    options: [
+      '$8\\mathbf{i} + \\mathbf{j} - 9\\mathbf{k}$',
+      '$-8\\mathbf{i} + \\mathbf{j} - 9\\mathbf{k}$',
+      '$-8\\mathbf{i} - 3\\mathbf{j} + 9\\mathbf{k}$',
+      '$-4\\mathbf{i} + \\mathbf{j} - 9\\mathbf{k}$'
+    ],
+    answer: 1,
+    explanationAr: 'التدرج هو $\\nabla f = \\langle f_x, f_y, f_z \\rangle = \\langle -4x, z^3, 3yz^2 \\rangle$. بالتعويض بالنقطة $(2, -3, 1)$ نحصل على $\\langle -8, 1, -9 \\rangle$.'
+  },
+
+  // ---------- UNIT 2: MEDIUM (Q21 - Q40) ----------
+  {
+    id: 'B21', chapter: 1, topic: 'Linear Systems', diff: 'medium',
+    prompt: 'Solve the linear system $\\begin{cases} x - 3y = -3 \\\\ 2x + y = 8 \\end{cases}$.',
+    options: [
+      '$x = 2,\\; y = 3$',
+      '$x = 3,\\; y = 2$',
+      '$x = -3,\\; y = 0$',
+      '$x = 4,\\; y = 0$'
+    ],
+    answer: 1,
+    explanationAr: 'بضرب المعادلة الأولى في $-2$ وجمعها مع الثانية: $7y = 14 \\implies y = 2$. بالتعويض في الأولى: $x - 6 = -3 \\implies x = 3$.'
+  },
+  {
+    id: 'B22', chapter: 1, topic: 'Free & Leading Variables', diff: 'medium',
+    prompt: 'The RREF of a system in variables $(x, y, z, w)$ is $$\\begin{bmatrix} 1 & 0 & 0 & -1 & -1 \\\\ 0 & 1 & -2 & 0 & 0 \\\\ 0 & 0 & 0 & 0 & 0 \\end{bmatrix}.$$ Which variables are **free variables**?',
+    options: ['$y$ and $z$', '$x$ and $y$', '$z$ and $w$', '$x$ and $w$'],
+    answer: 2,
+    explanationAr: 'الأعمدة التي تحتوي على عناصر رائدة ($1$) هي العمود الأول ($x$) والثاني ($y$). أما العمودان الثالث ($z$) والرابع ($w$) فلا يحتويان على عناصر رائدة، لذا فهما المتغيران الحران.'
+  },
+  {
+    id: 'B23', chapter: 1, topic: 'Consistency Conditions', diff: 'medium',
+    prompt: 'For what value(s) of $a$ does the system $$\\begin{cases} x + 2y + z = 0 \\\\ 2x + 3y + z = -1 \\\\ 3x + y + (a^2 - 6)z = a - 3 \\end{cases}$$ have **no solution**?',
+    options: ['$a \\neq \\pm 2$', '$a = 2$', '$a = -2$', '$a = \\pm 2$'],
+    answer: 2,
+    explanationAr: 'بعد الاختزال الصفي نصل إلى الصف الأخير $(a^2 - 4)z = a - 2$. عندما $a = -2$ يصبح $0z = -4$ (تناقض = لا يوجد حل)، بينما عند $a = 2$ يصبح $0z = 0$ (عدد لا نهائي من الحلول).'
+  },
+  {
+    id: 'B24', chapter: 1, topic: 'Homogeneous Systems', diff: 'medium',
+    prompt: 'For which values of $\\lambda$ does the homogeneous system $$\\begin{cases} (\\lambda - 3)x + y = 0 \\\\ x + (\\lambda - 3)y = 0 \\end{cases}$$ have non-trivial solutions?',
+    options: [
+      '$\\lambda = 2$ or $\\lambda = 4$',
+      '$\\lambda = -2$ or $\\lambda = -4$',
+      '$\\lambda = 1$ or $\\lambda = 5$',
+      '$\\lambda = 3$ only'
+    ],
+    answer: 0,
+    explanationAr: 'لوجود حلول غير تافهة يجب أن يكون محدد مصفوفة المعاملات صفراً: $(\\lambda - 3)^2 - 1 = 0 \\implies \\lambda - 3 = \\pm 1 \\implies \\lambda = 4$ أو $\\lambda = 2$.'
+  },
+  {
+    id: 'B25', chapter: 2, topic: 'Skew-Symmetric Matrix', diff: 'medium',
+    prompt: 'If $A = \\begin{bmatrix} 0 & -2 & -3 \\\\ 2 & 0 & x \\\\ 3 & 4 & 0 \\end{bmatrix}$ is a **skew-symmetric** matrix, what is the value of $x$?',
+    options: ['$4$', '$2$', '$-4$', '$0$'],
+    answer: 2,
+    explanationAr: 'في المصفوفة شبه المتماثلة يتحقق الشرط $A^t = -A$ أي $a_{ij} = -a_{ji}$. إذن $x = a_{23} = -a_{32} = -4$.'
+  },
+  {
+    id: 'B26', chapter: 2, topic: 'Matrix Powers & Polynomials', diff: 'medium',
+    prompt: 'Let $A = \\begin{bmatrix} 2 & 0 \\\\ 4 & 1 \\end{bmatrix}$. Compute $A^2 - 2A + I$.',
+    options: [
+      '$\\begin{bmatrix} 0 & 0 \\\\ 4 & 1 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 1 & 0 \\\\ 4 & 0 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}$',
+      '$\\begin{bmatrix} 1 & 0 \\\\ 12 & 0 \\end{bmatrix}$'
+    ],
+    answer: 1,
+    explanationAr: 'نحسب $A^2 = \\begin{bmatrix} 4 & 0 \\\\ 12 & 1 \\end{bmatrix}$ و $2A = \\begin{bmatrix} 4 & 0 \\\\ 8 & 2 \\end{bmatrix}$. إذن $A^2 - 2A + I = \\begin{bmatrix} 4-4+1 & 0 \\\\ 12-8+0 & 1-2+1 \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 4 & 0 \\end{bmatrix}$.'
+  },
+  {
+    id: 'B27', chapter: 2, topic: 'Inverse Properties', diff: 'medium',
+    prompt: 'If $A$ and $B$ are invertible $n \\times n$ matrices, which expression equals $(3AB)^{-1}$?',
+    options: [
+      '$3A^{-1}B^{-1}$',
+      '$\\dfrac{1}{3}B^{-1}A^{-1}$',
+      '$\\dfrac{1}{3}A^{-1}B^{-1}$',
+      '$3B^{-1}A^{-1}$'
+    ],
+    answer: 1,
+    explanationAr: 'من خواص المعكوس: $(kM)^{-1} = \\frac{1}{k}M^{-1}$ وكذلك $(AB)^{-1} = B^{-1}A^{-1}$ (نعكس الترتيب). إذن $(3AB)^{-1} = \\frac{1}{3}B^{-1}A^{-1}$.'
+  },
+  {
+    id: 'B28', chapter: 3, topic: 'Cofactors', diff: 'medium',
+    prompt: 'For the matrix $A = \\begin{bmatrix} 3 & 4 & -1 \\\\ 1 & 0 & 3 \\\\ 2 & 5 & -4 \\end{bmatrix}$, find the cofactor $C_{23}$.',
+    options: ['$7$', '$23$', '$-23$', '$-7$'],
+    answer: 3,
+    explanationAr: 'المرافق $C_{23} = (-1)^{2+3} M_{23}$. بحذف الصف 2 والعمود 3 نجد $M_{23} = \\det\\begin{bmatrix} 3 & 4 \\\\ 2 & 5 \\end{bmatrix} = 15 - 8 = 7$. إذن $C_{23} = (-1)^5 (7) = -7$.'
+  },
+  {
+    id: 'B29', chapter: 3, topic: 'Determinant Properties', diff: 'medium',
+    prompt: 'Let $A$ be a $3 \\times 3$ matrix with $\\det(A) = -7$. Find $\\det(2A^{-1})$.',
+    options: ['$-\\dfrac{1}{56}$', '$-\\dfrac{8}{7}$', '$-\\dfrac{2}{7}$', '$-\\dfrac{7}{8}$'],
+    answer: 1,
+    explanationAr: 'نستخدم الخاصيتين $\\det(kM) = k^3\\det(M)$ و $\\det(A^{-1}) = \\frac{1}{\\det(A)}$. إذن $\\det(2A^{-1}) = 2^3 \\cdot \\frac{1}{-7} = -\\frac{8}{7}$.'
+  },
+  {
+    id: 'B30', chapter: 3, topic: 'Adjoint & Inverse', diff: 'medium',
+    prompt: 'If $A$ is a $3 \\times 3$ matrix with $\\det(A) = -6$ and $\\operatorname{adj}(A) = \\begin{bmatrix} -12 & 0 & -9 \\\\ -4 & -2 & -4 \\\\ 6 & 0 & 6 \\end{bmatrix}$, what is the $(1, 3)$-entry of $A^{-1}$?',
+    options: ['$\\dfrac{2}{3}$', '$-1$', '$-\\dfrac{3}{2}$', '$\\dfrac{3}{2}$'],
+    answer: 3,
+    explanationAr: 'نعلم أن $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$. العنصر $(1,3)$ في $\\operatorname{adj}(A)$ هو $-9$، وبقسمته على $-6$ نحصل على $\\frac{-9}{-6} = \\frac{3}{2}$.'
+  },
+  {
+    id: 'B31', chapter: 4, topic: 'Unit Vector & Direction', diff: 'medium',
+    prompt: 'Find the vector $\\mathbf{b}$ that has the **same direction** as $\\mathbf{a} = \\langle -6, -3, 6 \\rangle$ and magnitude $2$.',
+    options: [
+      '$-\\dfrac{2}{9}\\langle -6, -3, 6 \\rangle$',
+      '$2\\langle -6, -3, 6 \\rangle$',
+      '$\\dfrac{2}{9}\\langle -6, -3, 6 \\rangle$',
+      '$\\dfrac{1}{9}\\langle -6, -3, 6 \\rangle$'
+    ],
+    answer: 2,
+    explanationAr: 'أولاً نحسب طول المتجه: $\\|\\mathbf{a}\\| = \\sqrt{36 + 9 + 36} = \\sqrt{81} = 9$. متجه الوحدة هو $\\frac{1}{9}\\mathbf{a}$، ثم نضربه في $2$ لنحصل على $\\frac{2}{9}\\langle -6, -3, 6 \\rangle$.'
+  },
+  {
+    id: 'B32', chapter: 4, topic: 'Projection & Component', diff: 'medium',
+    prompt: 'Let $\\mathbf{a} = 2\\mathbf{i} + 3\\mathbf{j} - 4\\mathbf{k}$ and $\\mathbf{b} = \\mathbf{i} + \\mathbf{j} + 2\\mathbf{k}$. Find $\\operatorname{Comp}_{\\mathbf{b}}\\mathbf{a}$.',
+    options: ['$\\dfrac{3}{\\sqrt{6}}$', '$-\\dfrac{1}{2}$', '$-\\dfrac{3}{\\sqrt{29}}$', '$-\\dfrac{3}{\\sqrt{6}}$'],
+    answer: 3,
+    explanationAr: 'المركبة القياسية هي $\\operatorname{Comp}_{\\mathbf{b}}\\mathbf{a} = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\|\\mathbf{b}\\|}$. البسط: $2(1)+3(1)-4(2) = -3$، والمقام: $\\sqrt{1+1+4} = \\sqrt{6}$، إذن الناتج $-\\frac{3}{\\sqrt{6}}$.'
+  },
+  {
+    id: 'B33', chapter: 4, topic: 'Volume of Parallelepiped', diff: 'medium',
+    prompt: 'Find the volume of the parallelepiped with adjacent edges $\\mathbf{a} = \\langle 1, -1, 3 \\rangle$, $\\mathbf{b} = \\langle 2, -3, 2 \\rangle$, and $\\mathbf{c} = \\langle 3, -4, 1 \\rangle$.',
+    options: ['$0$', '$4$', '$8$', '$12$'],
+    answer: 1,
+    explanationAr: 'الحجم هو القيمة المطلقة للضرب الثلاثي القياسي $|\\det[\\mathbf{a};\\mathbf{b};\\mathbf{c}]| = |1(-3+8) - (-1)(2-6) + 3(-8+9)| = |5 - 4 + 3| = 4$.'
+  },
+  {
+    id: 'B34', chapter: 4, topic: 'Line Intersections', diff: 'medium',
+    prompt: 'At what point does the line $x = -3 + 4t,\\; y = 2 + t,\\; z = 1 + t$ intersect the $xy$-plane?',
+    options: ['$(-3, 2, 0)$', '$(1, 3, 0)$', '$(-7, 1, 0)$', '$(-11, 0, 0)$'],
+    answer: 2,
+    explanationAr: 'عند التقاطع مع المستوى $xy$ يكون $z = 0 \\implies 1 + t = 0 \\implies t = -1$. بالتعويض نجد $x = -3 - 4 = -7$ و $y = 2 - 1 = 1$، إذن النقطة $(-7, 1, 0)$.'
+  },
+  {
+    id: 'B35', chapter: 4, topic: 'Distance Point to Plane', diff: 'medium',
+    prompt: 'Find the distance from the point $P(1, -1, 2)$ to the plane $3x - 7y + z - 5 = 0$.',
+    options: ['$\\dfrac{7}{59}$', '$\\dfrac{5}{\\sqrt{59}}$', '$\\dfrac{7}{\\sqrt{59}}$', '$\\dfrac{17}{\\sqrt{59}}$'],
+    answer: 2,
+    explanationAr: 'نطبق قانون المسافة: $h = \\frac{|3(1) - 7(-1) + 1(2) - 5|}{\\sqrt{3^2 + (-7)^2 + 1^2}} = \\frac{|3 + 7 + 2 - 5|}{\\sqrt{9 + 49 + 1}} = \\frac{7}{\\sqrt{59}}$.'
+  },
+  {
+    id: 'B36', chapter: 4, topic: 'Quadric Surfaces', diff: 'medium',
+    prompt: 'Identify the surface $16x^2 - 9y^2 + 36z^2 = 144$.',
+    options: ['Hyperbolic paraboloid', 'Hyperboloid of one sheet', 'Hyperboloid of two sheets', 'Elliptic cone'],
+    answer: 1,
+    explanationAr: 'بقسمة الطرفين على $144$ نحصل على $\\frac{x^2}{9} - \\frac{y^2}{16} + \\frac{z^2}{4} = 1$. وجود إشارة سالبة واحدة فقط مع يساوي $1$ يمثل سطح زائد ذو شريحة واحدة (Hyperboloid of one sheet).'
+  },
+  {
+    id: 'B37', chapter: 5, topic: 'Limits of Vector Functions', diff: 'medium',
+    prompt: 'Evaluate $\\displaystyle\\lim_{t \\to 0} \\left[ (1 - t)\\mathbf{i} + 4e^t\\mathbf{j} + \\frac{\\sin 2t}{t}\\mathbf{k} \\right]$.',
+    options: [
+      '$\\mathbf{i} + \\mathbf{j} + 2\\mathbf{k}$',
+      '$0$',
+      '$\\mathbf{i} + 4\\mathbf{j} + 2\\mathbf{k}$',
+      '$\\mathbf{i} + 4\\mathbf{j} + \\mathbf{k}$'
+    ],
+    answer: 2,
+    explanationAr: 'نحسب نهاية كل مركبة على حدة: $\\lim(1-t)=1$، $\\lim 4e^t = 4$، و $\\lim_{t\\to 0}\\frac{\\sin 2t}{t} = 2$. الناتج $\\mathbf{i} + 4\\mathbf{j} + 2\\mathbf{k}$.'
+  },
+  {
+    id: 'B38', chapter: 5, topic: 'Curvature', diff: 'medium',
+    prompt: 'Find the curvature $\\kappa$ of the curve $y = x^4$ at the point $P(1, 1)$.',
+    options: ['$\\dfrac{12}{5^{3/2}}$', '$\\dfrac{12}{17^{3/2}}$', '$\\dfrac{17^{3/2}}{12}$', '$\\dfrac{4}{17^{3/2}}$'],
+    answer: 1,
+    explanationAr: 'نحسب $y\' = 4x^3 \\implies y\'(1) = 4$ و $y\'\' = 12x^2 \\implies y\'\'(1) = 12$. بقانون الانحناء $\\kappa = \\frac{|y\'\'|}{[1+(y\')^2]^{3/2}} = \\frac{12}{(1+16)^{3/2}} = \\frac{12}{17^{3/2}}$.'
+  },
+  {
+    id: 'B39', chapter: 6, topic: 'Implicit Partial Differentiation', diff: 'medium',
+    prompt: 'Use implicit partial differentiation to find $\\dfrac{dy}{dx}$ for $2x^3 + x^2y + y^3 = 1$.',
+    options: [
+      '$\\dfrac{6x^2 + 2xy}{x^2 + 3y^2}$',
+      '$-\\dfrac{6x^2 + y}{x^2 + 3y^2}$',
+      '$-\\dfrac{x^2 + 3y^2}{6x^2 + 2xy}$',
+      '$-\\dfrac{6x^2 + 2xy}{x^2 + 3y^2}$'
+    ],
+    answer: 3,
+    explanationAr: 'نضع $F(x,y) = 2x^3 + x^2y + y^3 - 1 = 0$. إذن $F_x = 6x^2 + 2xy$ و $F_y = x^2 + 3y^2$، ومن النظرية $\\frac{dy}{dx} = -\\frac{F_x}{F_y} = -\\frac{6x^2+2xy}{x^2+3y^2}$.'
+  },
+  {
+    id: 'B40', chapter: 6, topic: 'Directional Derivative', diff: 'medium',
+    prompt: 'Find the directional derivative of $f(x, y) = x^3 y^2$ at $P(-1, 2)$ in the direction of $\\mathbf{a} = 4\\mathbf{i} - 3\\mathbf{j}$.',
+    options: ['$\\dfrac{36}{5}$', '$-12$', '$-\\dfrac{12}{5}$', '$12$'],
+    answer: 3,
+    explanationAr: 'متجه الوحدة $\\mathbf{u} = \\langle \\frac{4}{5}, -\\frac{3}{5} \\rangle$. نحسب التدرج $\\nabla f = \\langle 3x^2y^2, 2x^3y \\rangle$، عند $(-1,2)$ يساوي $\\langle 12, -4 \\rangle$. إذن $D_{\\mathbf{u}}f = 12(\\frac{4}{5}) + (-4)(-\\frac{3}{5}) = \\frac{48+12}{5} = 12$.'
+  },
+
+  // ---------- UNIT 3: HARD (Q41 - Q59 + Curated Ch.6 Extrema Q60 replacing Lagrange) ----------
+  {
+    id: 'B41', chapter: 1, topic: '3x3 Linear Systems', diff: 'hard',
+    prompt: 'For the linear system $$\\begin{cases} x_1 + 3x_2 + x_3 = 4 \\\\ 2x_1 + 2x_2 + x_3 = -1 \\\\ 2x_1 + 3x_2 + x_3 = 3 \\end{cases}$$ find the solution $(x_1, x_2, x_3)$.',
+    options: ['$(-1, 4, -7)$', '$(1, -4, 7)$', '$(-1, -4, 7)$', '$(2, 1, -1)$'],
+    answer: 0,
+    explanationAr: 'بطرح المعادلة الثالثة من الثانية: $-x_2 = -4 \\implies x_2 = 4$. وبالتعويض والاختزال نحصل على $x_1 = -1$ و $x_3 = -7$.'
+  },
+  {
+    id: 'B42', chapter: 1, topic: 'Curve Fitting via Systems', diff: 'hard',
+    prompt: 'A parabola $y = a + bx + cx^2$ passes through $(-2, -1)$, $(-1, 2)$, and $(1, 2)$. Find its equation.',
+    options: ['$y = 2 + x - x^2$', '$y = 1 + 2x - x^2$', '$y = 3 + x^2$', '$y = 3 - x^2$'],
+    answer: 3,
+    explanationAr: 'التماثل بين $(-1,2)$ و $(1,2)$ يعطي $b = 0$. ومن ثم $a + c = 2$ و $a + 4c = -1$؛ بطرحهما نجد $3c = -3 \\implies c = -1$ و $a = 3$، فتكون المعادلة $y = 3 - x^2$.'
+  },
+  {
+    id: 'B43', chapter: 1, topic: 'Two-Parameter Consistency', diff: 'hard',
+    prompt: 'What conditions must $a$ and $b$ satisfy for the system $$\\begin{cases} x - 2y + 3z = 4 \\\\ 2x - 3y + az = 5 \\\\ 3x - 4y + 5z = b \\end{cases}$$ to have **infinitely many solutions**?',
+    options: ['$a = 4$ and $b = 6$', '$a \\neq 4$ and $b = 6$', '$a = -4$ and $b = 6$', '$a = 4$ and $b \\neq 6$'],
+    answer: 0,
+    explanationAr: 'باختزال المصفوفة الموسّعة نصل إلى الصف الأخير $[0\\; 0\\; (-2a+8)\\; |\\; (b-6)]$. لوجود عدد لا نهائي من الحلول يجب أن ينعدم الطرفان: $-2a+8=0 \\implies a=4$ و $b-6=0 \\implies b=6$.'
+  },
+  {
+    id: 'B44', chapter: 1, topic: 'Homogeneous 4x4 Systems', diff: 'hard',
+    prompt: 'Given the homogeneous system $$\\begin{cases} 2x + 2y + 4z = 0 \\\\ w - y - 3z = 0 \\\\ 2w + 3x + y + z = 0 \\\\ -2w + x + 3y - 2z = 0 \\end{cases}$$ what is the general solution in terms of $y = t$?',
+    options: [
+      '$w = t,\\; x = -t,\\; y = t,\\; z = 0$',
+      '$w = -t,\\; x = t,\\; y = t,\\; z = 0$',
+      '$w = 0,\\; x = 0,\\; y = 0,\\; z = 0$ only',
+      '$w = t,\\; x = t,\\; y = t,\\; z = -t$'
+    ],
+    answer: 0,
+    explanationAr: 'بالاختزال إلى الشكل الصفي المختزل نحصل على $w - y = 0$ و $x + y = 0$ و $z = 0$. بوضع المتغير الحر $y = t$ نحصل على $w = t, x = -t, y = t, z = 0$.'
+  },
+  {
+    id: 'B45', chapter: 2, topic: 'Transpose & Symmetry', diff: 'hard',
+    prompt: 'If $A$ and $B$ are symmetric matrices of the same size, which of the following is **ALWAYS symmetric**?',
+    options: ['$AB - BA$', '$AB + BA$', '$A^2B$', '$AB$'],
+    answer: 1,
+    explanationAr: 'بما أن $A^t = A$ و $B^t = B$، فإن $(AB + BA)^t = (AB)^t + (BA)^t = B^tA^t + A^tB^t = BA + AB = AB + BA$، فهي متماثلة دائماً.'
+  },
+  {
+    id: 'B46', chapter: 2, topic: 'Negative Matrix Powers', diff: 'hard',
+    prompt: 'If $A = \\begin{bmatrix} 2 & 0 \\\\ 4 & 1 \\end{bmatrix}$, compute $A^{-3}$.',
+    options: [
+      '$\\begin{bmatrix} 1/8 & 0 \\\\ -4 & 1 \\end{bmatrix}$',
+      '$\\dfrac{1}{8}\\begin{bmatrix} 1 & 0 \\\\ 28 & 8 \\end{bmatrix}$',
+      '$\\dfrac{1}{8}\\begin{bmatrix} 1 & 0 \\\\ -28 & 8 \\end{bmatrix}$',
+      '$\\dfrac{1}{8}\\begin{bmatrix} 8 & 0 \\\\ -28 & 1 \\end{bmatrix}$'
+    ],
+    answer: 2,
+    explanationAr: 'نحسب $A^2 = \\begin{bmatrix} 4 & 0 \\\\ 12 & 1 \\end{bmatrix}$ ثم $A^3 = \\begin{bmatrix} 8 & 0 \\\\ 28 & 1 \\end{bmatrix}$. وبأخذ المعكوس $(A^3)^{-1} = \\frac{1}{8}\\begin{bmatrix} 1 & 0 \\\\ -28 & 8 \\end{bmatrix}$.'
+  },
+  {
+    id: 'B47', chapter: 2, topic: '3x3 Inverse Entry', diff: 'hard',
+    prompt: 'Find the $(1, 1)$-entry of $A^{-1}$ for $A = \\begin{bmatrix} 3 & 4 & -1 \\\\ 1 & 0 & 3 \\\\ 2 & 5 & -4 \\end{bmatrix}$.',
+    options: ['$-\\dfrac{11}{10}$', '$-\\dfrac{1}{2}$', '$\\dfrac{3}{2}$', '$-\\dfrac{3}{2}$'],
+    answer: 2,
+    explanationAr: 'نحسب $\\det(A) = -10$ والمرافق $C_{11} = \\det\\begin{bmatrix} 0 & 3 \\\\ 5 & -4 \\end{bmatrix} = -15$. إذن العنصر $(1,1)$ في $A^{-1}$ هو $\\frac{C_{11}}{\\det(A)} = \\frac{-15}{-10} = \\frac{3}{2}$.'
+  },
+  {
+    id: 'B48', chapter: 3, topic: 'Determinant via Properties', diff: 'hard',
+    prompt: 'Without expanding directly, evaluate $\\begin{vmatrix} b+c & c+a & b+a \\\\ a & b & c \\\\ 1 & 1 & 1 \\end{vmatrix}$.',
+    options: ['$abc$', '$a + b + c$', '$2(a + b + c)$', '$0$'],
+    answer: 3,
+    explanationAr: 'بجمع الصف الثاني إلى الصف الأول ($R_1 + R_2 \\to R_1$) يصبح الصف الأول $[a+b+c,\\; a+b+c,\\; a+b+c]$ وهو متناسب مع الصف الثالث $[1, 1, 1]$؛ إذن المحدد يساوي صفراً.'
+  },
+  {
+    id: 'B49', chapter: 3, topic: 'Row Operations & Determinants', diff: 'hard',
+    prompt: 'Given $\\begin{vmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{vmatrix} = 6$, find $\\begin{vmatrix} -3a & -3b & -3c \\\\ d & e & f \\\\ g-4d & h-4e & i-4f \\end{vmatrix}$.',
+    options: ['$72$', '$-18$', '$-72$', '$18$'],
+    answer: 1,
+    explanationAr: 'نسحب العامل المشترك $-3$ من الصف الأول، أما العملية $R_3 - 4R_2$ فلا تغير قيمة المحدد. إذن المحدد الجديد يساوي $-3 \\times 6 = -18$.'
+  },
+  {
+    id: 'B50', chapter: 3, topic: "3x3 Cramer's Rule", diff: 'hard',
+    prompt: "Use Cramer's rule to find $z$ for the system $$\\begin{cases} 4x + 5y = 2 \\\\ 11x + y + 2z = 3 \\\\ x + 5y + 2z = 1 \\end{cases}.$$",
+    options: ['$-\\dfrac{1}{11}$', '$\\dfrac{3}{11}$', '$\\dfrac{2}{11}$', '$\\dfrac{1}{11}$'],
+    answer: 0,
+    explanationAr: 'نحسب $\\det(A) = -132$ وبإبدال العمود الثالث بعمود الثوابت نحسب $\\det(A_3) = 12$. إذن $z = \\frac{12}{-132} = -\\frac{1}{11}$.'
+  },
+  {
+    id: 'B51', chapter: 4, topic: 'Work Done', diff: 'hard',
+    prompt: 'A constant force of magnitude $4$ pounds acts in the direction of $\\mathbf{a} = \\mathbf{i} + \\mathbf{j} + \\mathbf{k}$. Find the magnitude of the work done as the point moves from $(0, 2, 0)$ to $(0, -1, 0)$.',
+    options: ['$4\\sqrt{3}$', '$3\\sqrt{3}$', '$12$', '$\\dfrac{4}{\\sqrt{3}}$'],
+    answer: 0,
+    explanationAr: 'متجه القوة $\\mathbf{F} = \\frac{4}{\\sqrt{3}}\\langle 1, 1, 1 \\rangle$ ومتجه الإزاحة $\\mathbf{d} = \\langle 0, -3, 0 \\rangle$. إذن مقدار الشغل $|W| = |\\mathbf{F}\\cdot\\mathbf{d}| = \\left|\\frac{-12}{\\sqrt{3}}\\right| = 4\\sqrt{3}$.'
+  },
+  {
+    id: 'B52', chapter: 4, topic: 'Triangle Area via Cross Product', diff: 'hard',
+    prompt: 'Find the area of the triangle with vertices $P(-3, 0, 5)$, $Q(2, -1, -3)$, and $R(4, 1, -1)$.',
+    options: ['$14\\sqrt{2}$', '$\\dfrac{1}{2}\\sqrt{508}$', '$\\dfrac{1}{2}\\sqrt{1016}$', '$\\sqrt{1016}$'],
+    answer: 2,
+    explanationAr: 'نحسب $\\overrightarrow{PQ} = \\langle 5, -1, -8 \\rangle$ و $\\overrightarrow{PR} = \\langle 7, 1, -6 \\rangle$. الضرب الاتجاهي $\\overrightarrow{PQ}\\times\\overrightarrow{PR} = \\langle 14, -26, 12 \\rangle$. المساحة $= \\frac{1}{2}\\sqrt{196+676+144} = \\frac{1}{2}\\sqrt{1016}$.'
+  },
+  {
+    id: 'B53', chapter: 4, topic: 'Distance Point to Line', diff: 'hard',
+    prompt: 'Find the distance from $Q(3, -1, 4)$ to the line $x = -2 + 3t,\\; y = -2t,\\; z = 1 + 4t$.',
+    options: ['$\\sqrt{6}$', '$\\dfrac{\\sqrt{174}}{29}$', '$6$', '$\\sqrt{29}$'],
+    answer: 0,
+    explanationAr: 'نأخذ النقطة $P(-2,0,1)$ على المستقيم، فيكون $\\overrightarrow{PQ} = \\langle 5, -1, 3 \\rangle$ ومتجه الاتجاه $\\mathbf{u} = \\langle 3, -2, 4 \\rangle$. نجد $\\|\\overrightarrow{PQ}\\times\\mathbf{u}\\| = \\sqrt{174}$ و $\\|\\mathbf{u}\\| = \\sqrt{29}$، فتكون المسافة $\\frac{\\sqrt{174}}{\\sqrt{29}} = \\sqrt{6}$.'
+  },
+  {
+    id: 'B54', chapter: 4, topic: 'Skew Lines Distance', diff: 'hard',
+    prompt: 'Find the shortest distance between the skew lines $\\ell_1$ through $A(1, -2, 3), B(2, 0, 5)$ and $\\ell_2$ through $C(4, 1, -1), D(-2, 3, 4)$.',
+    options: ['$\\dfrac{18}{\\sqrt{521}}$', '$\\sqrt{521}$', '$\\dfrac{89}{\\sqrt{521}}$', '$\\dfrac{89}{521}$'],
+    answer: 2,
+    explanationAr: 'نحسب $\\overrightarrow{AB} = \\langle 1,2,2 \\rangle$، $\\overrightarrow{CD} = \\langle -6,2,5 \\rangle$، $\\overrightarrow{AC} = \\langle 3,3,-4 \\rangle$. ثم $|(\\overrightarrow{AB}\\times\\overrightarrow{CD})\\cdot\\overrightarrow{AC}| = 89$ و $\\|\\overrightarrow{AB}\\times\\overrightarrow{CD}\\| = \\sqrt{521}$، فالمسافة $\\frac{89}{\\sqrt{521}}$.'
+  },
+  {
+    id: 'B55', chapter: 4, topic: 'Intersection of Two Planes', diff: 'hard',
+    prompt: 'Find the parametric equations for the line of intersection of the planes $x + 2y - 9z = 7$ and $2x - 3y + 17z = 0$ (letting $z = t$).',
+    options: [
+      '$x = 3 + t,\\; y = 2 + 5t,\\; z = t$',
+      '$x = 3 - t,\\; y = 2 - 5t,\\; z = t$',
+      '$x = 3 - t,\\; y = 2 + 5t,\\; z = t$',
+      '$x = -3 + t,\\; y = -2 + 5t,\\; z = t$'
+    ],
+    answer: 2,
+    explanationAr: 'باختزال المعادلتين نجد $y - 5z = 2 \\implies y = 2 + 5t$ و $x + z = 3 \\implies x = 3 - t$، مع $z = t$.'
+  },
+  {
+    id: 'B56', chapter: 4, topic: 'Quadric Surfaces', diff: 'hard',
+    prompt: 'Write $4x^2 - 3y^2 + 12z^2 + 12 = 0$ in standard form and identify the surface.',
+    options: [
+      '$\\dfrac{y^2}{4} - \\dfrac{x^2}{3} + \\dfrac{z^2}{1} = 1$; Hyperboloid of one sheet',
+      '$\\dfrac{x^2}{3} - \\dfrac{y^2}{4} + z^2 = 1$; Hyperboloid of one sheet',
+      '$\\dfrac{y^2}{4} + \\dfrac{x^2}{3} + z^2 = 1$; Ellipsoid',
+      '$\\dfrac{y^2}{4} - \\dfrac{x^2}{3} - \\dfrac{z^2}{1} = 1$; Hyperboloid of two sheets'
+    ],
+    answer: 3,
+    explanationAr: 'ننقل $12$ للطرف الآخر ثم نقسم على $-12$ فنحصل على $\\frac{y^2}{4} - \\frac{x^2}{3} - z^2 = 1$. وجود إشارتين سالبتين مع يساوي $1$ يعطي سطحاً زائداً ذا شريحتين (Hyperboloid of two sheets).'
+  },
+  {
+    id: 'B57', chapter: 5, topic: 'Tangent Line to Curve', diff: 'hard',
+    prompt: 'Find parametric equations of the tangent line to $\\mathbf{r}(t) = t\\sin t\\,\\mathbf{i} + t\\cos t\\,\\mathbf{j} + t\\mathbf{k}$ at $t = \\dfrac{\\pi}{2}$.',
+    options: [
+      '$x = t,\\; y = -\\dfrac{\\pi}{2}t,\\; z = t$',
+      '$x = \\dfrac{\\pi}{2} - t,\\; y = \\dfrac{\\pi}{2}t,\\; z = \\dfrac{\\pi}{2} + t$',
+      '$x = \\dfrac{\\pi}{2} + t,\\; y = -\\dfrac{\\pi}{2}t,\\; z = \\dfrac{\\pi}{2} + t$',
+      '$x = \\dfrac{\\pi}{2} + t,\\; y = 0,\\; z = \\dfrac{\\pi}{2} + t$'
+    ],
+    answer: 2,
+    explanationAr: 'النقطة عند $t = \\frac{\\pi}{2}$ هي $\\mathbf{r}(\\frac{\\pi}{2}) = (\\frac{\\pi}{2}, 0, \\frac{\\pi}{2})$. ومتجه المماس $\\mathbf{r}\'(t) = \\langle \\sin t + t\\cos t, \\cos t - t\\sin t, 1 \\rangle$ وعند $\\frac{\\pi}{2}$ يساوي $\\langle 1, -\\frac{\\pi}{2}, 1 \\rangle$.'
+  },
+  {
+    id: 'B58', chapter: 5, topic: 'Components of Acceleration', diff: 'hard',
+    prompt: 'For $\\mathbf{r}(t) = 3t\\mathbf{i} + t^3\\mathbf{j} + 3t^2\\mathbf{k}$, find the tangential component of acceleration $a_T$.',
+    options: [
+      '$\\dfrac{2\\sqrt{t^4 + t^2 + 1}}{3(t^4 + 4t^2 + 1)^{3/2}}$',
+      '$\\dfrac{6t^3 + 12t}{\\sqrt{t^4 + 4t^2 + 1}}$',
+      '$\\dfrac{18t^3 + 36t}{\\sqrt{t^4 + 4t^2 + 1}}$',
+      '$\\dfrac{6\\sqrt{t^4 + t^2 + 1}}{\\sqrt{t^4 + 4t^2 + 1}}$'
+    ],
+    answer: 1,
+    explanationAr: 'نحسب $\\mathbf{r}\' = \\langle 3, 3t^2, 6t \\rangle$ و $\\mathbf{r}\'\' = \\langle 0, 6t, 6 \\rangle$. إذن $\\mathbf{r}\'\\cdot\\mathbf{r}\'\' = 18t^3 + 36t$ و $\\|\\mathbf{r}\'\\| = 3\\sqrt{t^4 + 4t^2 + 1}$. بالقسمة على $3$ نحصل على $\\frac{6t^3+12t}{\\sqrt{t^4+4t^2+1}}$.'
+  },
+  {
+    id: 'B59', chapter: 6, topic: 'Two-Paths Limit Test', diff: 'hard',
+    prompt: 'Determine $\\displaystyle\\lim_{(x,y) \\to (0,0)} \\frac{xy}{x^2 + y^2}$ using the two-paths test along $y = x$ and $y = 2x$.',
+    options: [
+      'Does not exist (gives $1$ and $-3$)',
+      '$0$',
+      'Does not exist (gives $\\frac{1}{2}$ and $\\frac{2}{5}$)',
+      '$\\dfrac{1}{2}$'
+    ],
+    answer: 2,
+    explanationAr: 'على المسار $y = x$ تكون النهاية $\\frac{x^2}{2x^2} = \\frac{1}{2}$، وعلى المسار $y = 2x$ تكون $\\frac{2x^2}{5x^2} = \\frac{2}{5}$. لاختلاف القيمتين فإن النهاية غير موجودة.'
+  },
+  {
+    // Replacement for Q60 (Lagrange Multipliers excluded) — Directly from Dr. Alfahad Lecture Week 14 (p.158-159)
+    id: 'B60', chapter: 6, topic: 'Local Extrema & Saddle Points', diff: 'hard',
+    prompt: 'For the function $f(x, y) = x^2 - 4xy + y^3 + 4y$, classify the critical points $(4, 2)$ and $(\\frac{4}{3}, \\frac{2}{3})$ using the Second Derivative Test.',
+    options: [
+      '$(4, 2)$ is a local maximum; $(\\frac{4}{3}, \\frac{2}{3})$ is a local minimum',
+      '$(4, 2)$ is a local minimum; $(\\frac{4}{3}, \\frac{2}{3})$ is a saddle point',
+      '$(4, 2)$ is a saddle point; $(\\frac{4}{3}, \\frac{2}{3})$ is a local minimum',
+      'Both points are saddle points'
+    ],
+    answer: 1,
+    explanationAr: 'نحسب المشتقات الثانية: $f_{xx} = 2$, $f_{yy} = 6y$, $f_{xy} = -4$، فيكون المميز $D(x,y) = 12y - 16$. عند $(4,2)$: $D = 8 > 0$ و $f_{xx} = 2 > 0$ فهي صغرى محلية. وعند $(\\frac{4}{3}, \\frac{2}{3})$: $D = -8 < 0$ فهي نقطة سرج (Saddle point).'
+  }
+];
+
+// ============================================================================
+// 3. PROCEDURAL DYNAMIC QUESTION GENERATOR ENGINE (Ch. 1 - 6, NO LAGRANGE!)
+// ============================================================================
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+function nonZero(min, max) {
+  let v = 0;
+  while (v === 0) v = randInt(min, max);
+  return v;
+}
+function gcd(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b) { const t = b; b = a % b; a = t; }
+  return a || 1;
+}
+function fmtFrac(num, den) {
+  if (den < 0) { num = -num; den = -den; }
+  if (num === 0) return '0';
+  const g = gcd(num, den);
+  num /= g; den /= g;
+  if (den === 1) return `${num}`;
+  return num < 0 ? `-\\dfrac{${-num}}{${den}}` : `\\dfrac{${num}}{${den}}`;
+}
+function fmtTerm(coef, sym, isFirst = false) {
+  if (coef === 0) return '';
+  const abs = Math.abs(coef);
+  const sign = coef > 0 ? (isFirst ? '' : ' + ') : (isFirst ? '-' : ' - ');
+  if (!sym) return `${sign}${abs}`;
+  return `${sign}${abs === 1 ? '' : abs}${sym}`;
+}
+function shuffleOptions(correctText, distractors) {
+  // Ensure 4 strictly distinct options
+  const unique = [];
+  const seen = new Set([correctText]);
+  for (const d of distractors) {
+    if (d && !seen.has(d)) {
+      seen.add(d);
+      unique.push(d);
+    }
+    if (unique.length === 3) break;
+  }
+  let fallbackIdx = 1;
+  while (unique.length < 3) {
+    const fb = `$${fallbackIdx * 7 + 3}$`;
+    if (!seen.has(fb)) { seen.add(fb); unique.push(fb); }
+    fallbackIdx++;
+  }
+  const all = [{ text: correctText, isCorrect: true }, ...unique.map(t => ({ text: t, isCorrect: false }))];
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+  return {
+    options: all.map(x => x.text),
+    answer: all.findIndex(x => x.isCorrect)
+  };
+}
+
+let dynCounter = 1;
+
+const GENERATORS = [
+  // --- CH 1 ---
+  {
+    chapter: 1, diff: 'easy', topic: 'Linear Systems (2x2)',
+    build() {
+      const x = randInt(-3, 4), y = randInt(-3, 4);
+      const a1 = nonZero(-3, 3), b1 = nonZero(-3, 3);
+      let a2 = nonZero(-3, 3), b2 = nonZero(-3, 3);
+      while (a1 * b2 - a2 * b1 === 0) b2 = nonZero(-3, 3);
+      const c1 = a1 * x + b1 * y;
+      const c2 = a2 * x + b2 * y;
+      const eq1 = `${fmtTerm(a1, 'x', true)}${fmtTerm(b1, 'y', false)} = ${c1}`;
+      const eq2 = `${fmtTerm(a2, 'x', true)}${fmtTerm(b2, 'y', false)} = ${c2}`;
+      const ans = `$(x, y) = (${x}, ${y})$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$(x, y) = (${y}, ${x === y ? x + 1 : x})$`,
+        `$(x, y) = (${-x || 1}, ${y})$`,
+        `$(x, y) = (${x}, ${-y || 2})$`,
+        `$(x, y) = (${x + 1}, ${y - 1})$`
+      ]);
+      return {
+        prompt: `Solve the linear system $$\\begin{cases} ${eq1} \\\\ ${eq2} \\end{cases}.$$`,
+        options, answer,
+        explanationAr: `بحل النظام بالحذف أو التعويض (أو قاعدة كرامر حيث $\\det = ${a1*b2 - a2*b1} \\neq 0$) نجد أن الحل الوحيد هو $x = ${x}$ و $y = ${y}$.`
+      };
+    }
+  },
+  {
+    chapter: 1, diff: 'medium', topic: 'Consistency Conditions',
+    build() {
+      const k = pick([2, 3, 4, 5]);
+      const askNoSol = Math.random() < 0.5;
+      const rhs = `a - ${k}`;
+      const lhs = `(a^2 - ${k * k})z`;
+      const target = askNoSol ? '**no solution**' : '**infinitely many solutions**';
+      const ans = askNoSol ? `$a = -${k}$` : `$a = ${k}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        askNoSol ? `$a = ${k}$` : `$a = -${k}$`,
+        `$a = \\pm ${k}$`,
+        `$a \\neq \\pm ${k}$`
+      ]);
+      return {
+        prompt: `After row reduction, the last row of an augmented matrix gives the equation $${lhs} = ${rhs}$. For what value of $a$ does the system have ${target}?`,
+        options, answer,
+        explanationAr: `نحلل $(a^2 - ${k*k}) = (a - ${k})(a + ${k})$. عندما $a = ${k}$ نحصل على $0z = 0$ (عدد لا نهائي من الحلول)، وعندما $a = -${k}$ نحصل على $0z = ${-2*k}$ (تناقض = لا يوجد حل).`
+      };
+    }
+  },
+  {
+    chapter: 1, diff: 'medium', topic: 'Homogeneous Systems',
+    build() {
+      const c = randInt(1, 5);
+      const b = pick([1, 2, 3]);
+      const l1 = c - b, l2 = c + b;
+      const ans = `$\\lambda = ${l1}$ or $\\lambda = ${l2}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$\\lambda = ${-l1}$ or $\\lambda = ${-l2}$`,
+        `$\\lambda = ${c}$ only`,
+        `$\\lambda = ${l1 - 1}$ or $\\lambda = ${l2 + 1}$`,
+        `$\\lambda = 0$ or $\\lambda = ${c}$`
+      ]);
+      return {
+        prompt: `For which values of $\\lambda$ does the homogeneous system $$\\begin{cases} (\\lambda - ${c})x + ${b}y = 0 \\\\ ${b}x + (\\lambda - ${c})y = 0 \\end{cases}$$ have non-trivial solutions?`,
+        options, answer,
+        explanationAr: 'لوجود حل غير تافه نساوي المحدد بالصفر: ' + `$(\\lambda - ${c})^2 - ${b*b} = 0 \\implies \\lambda - ${c} = \\pm ${b} \\implies \\lambda = ${l1}$ أو $\\lambda = ${l2}$.`
+      };
+    }
+  },
+
+  // --- CH 2 ---
+  {
+    chapter: 2, diff: 'easy', topic: 'Matrix Operations',
+    build() {
+      const k = pick([2, 3]);
+      const A = [[randInt(-3, 4), randInt(-3, 4)], [randInt(-3, 4), randInt(-3, 4)]];
+      const B = [[randInt(-3, 4), randInt(-3, 4)], [randInt(-3, 4), randInt(-3, 4)]];
+      const R = [[k*A[0][0] - B[0][0], k*A[0][1] - B[0][1]], [k*A[1][0] - B[1][0], k*A[1][1] - B[1][1]]];
+      const mat = m => `$\\begin{bmatrix} ${m[0][0]} & ${m[0][1]} \\\\ ${m[1][0]} & ${m[1][1]} \\end{bmatrix}$`;
+      const { options, answer } = shuffleOptions(mat(R), [
+        mat([[k*A[0][0] + B[0][0], k*A[0][1] + B[0][1]], [k*A[1][0] + B[1][0], k*A[1][1] + B[1][1]]]),
+        mat([[R[0][0], R[0][1] + 2], [R[1][0], R[1][1]]]),
+        mat([[R[0][0] - 1, R[0][1]], [R[1][0] + 1, R[1][1]]]),
+        mat([[A[0][0] - B[0][0], A[0][1] - B[0][1]], [A[1][0] - B[1][0], A[1][1] - B[1][1]]])
+      ]);
+      return {
+        prompt: `Let $A = \\begin{bmatrix} ${A[0][0]} & ${A[0][1]} \\\\ ${A[1][0]} & ${A[1][1]} \\end{bmatrix}$ and $B = \\begin{bmatrix} ${B[0][0]} & ${B[0][1]} \\\\ ${B[1][0]} & ${B[1][1]} \\end{bmatrix}$. Compute $${k}A - B$.`,
+        options, answer,
+        explanationAr: `نضرب كل عنصر في $A$ بالعدد $${k}$ ثم نطرح العنصر المقابل له في $B$ لنحصل على $\\begin{bmatrix} ${R[0][0]} & ${R[0][1]} \\\\ ${R[1][0]} & ${R[1][1]} \\end{bmatrix}$.`
+      };
+    }
+  },
+  {
+    chapter: 2, diff: 'medium', topic: 'Inverse of a 2x2 Matrix',
+    build() {
+      let a = nonZero(-4, 5), b = nonZero(-4, 4), c = nonZero(-4, 4), d = nonZero(-4, 5);
+      while (a * d - b * c === 0 || Math.abs(a * d - b * c) > 15) {
+        a = nonZero(-4, 5); d = nonZero(-4, 5);
+      }
+      const det = a * d - b * c;
+      const coef = fmtFrac(1, det);
+      const ans = `$${coef}\\begin{bmatrix} ${d} & ${-b} \\\\ ${-c} & ${a} \\end{bmatrix}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$${coef}\\begin{bmatrix} ${d} & ${b} \\\\ ${c} & ${a} \\end{bmatrix}$`,
+        `$${coef}\\begin{bmatrix} ${a} & ${-b} \\\\ ${-c} & ${d} \\end{bmatrix}$`,
+        `$${fmtFrac(1, a * d + b * c || det + 2)}\\begin{bmatrix} ${d} & ${-b} \\\\ ${-c} & ${a} \\end{bmatrix}$`,
+        `$${fmtFrac(-1, det)}\\begin{bmatrix} ${d} & ${-b} \\\\ ${-c} & ${a} \\end{bmatrix}$`
+      ]);
+      return {
+        prompt: `Find the inverse $A^{-1}$ of $A = \\begin{bmatrix} ${a} & ${b} \\\\ ${c} & ${d} \\end{bmatrix}$.`,
+        options, answer,
+        explanationAr: `المحدد $\\det(A) = (${a})(${d}) - (${b})(${c}) = ${det}$. نبدل عناصر القطر الرئيسي ونعكس إشارات القطر الثانوي ونقسم على المحدد.`
+      };
+    }
+  },
+  {
+    chapter: 2, diff: 'medium', topic: 'Skew-Symmetric Matrix',
+    build() {
+      const v1 = nonZero(-6, 6), v2 = nonZero(-6, 6), v3 = nonZero(-6, 6);
+      const ans = `$${-v3}$`;
+      const { options, answer } = shuffleOptions(ans, [`$${v3}$`, `$${-v2}$`, `$0$`, `$${v1}$`, `$${-v3 + 2}$`, `$${-v3 - 2}$`]);
+      return {
+        prompt: `If $A = \\begin{bmatrix} 0 & ${v1} & ${v2} \\\\ ${-v1} & 0 & x \\\\ ${-v2} & ${v3} & 0 \\end{bmatrix}$ is **skew-symmetric**, find $x$.`,
+        options, answer,
+        explanationAr: `في المصفوفة شبه المتماثلة $A^t = -A$، أي أن $a_{23} = -a_{32} = -(${v3}) = ${-v3}$.`
+      };
+    }
+  },
+  {
+    chapter: 2, diff: 'hard', topic: 'Matrix Multiplication Entry',
+    build() {
+      const r1 = [randInt(-2, 4), randInt(-2, 4), randInt(-2, 4)];
+      const r2 = [randInt(-2, 4), randInt(-2, 4), randInt(-2, 4)];
+      const c1 = [randInt(-2, 4), randInt(-2, 4), randInt(-2, 4)];
+      const c2 = [randInt(-2, 4), randInt(-2, 4), randInt(-2, 4)];
+      const val = r1[0]*c2[0] + r1[1]*c2[1] + r1[2]*c2[2];
+      const d1 = r1[0]*c1[0] + r1[1]*c1[1] + r1[2]*c1[2];
+      const d2 = r2[0]*c2[0] + r2[1]*c2[1] + r2[2]*c2[2];
+      const { options, answer } = shuffleOptions(`$${val}$`, [`$${d1 === val ? val + 3 : d1}$`, `$${d2 === val ? val - 2 : d2}$`, `$${val + 4}$`, `$${-val || 5}$`, `$${val - 5}$`, `$${val + 7}$`]);
+      return {
+        prompt: `Given $A = \\begin{bmatrix} ${r1[0]} & ${r1[1]} & ${r1[2]} \\\\ ${r2[0]} & ${r2[1]} & ${r2[2]} \\end{bmatrix}$ and $B = \\begin{bmatrix} ${c1[0]} & ${c2[0]} \\\\ ${c1[1]} & ${c2[1]} \\\\ ${c1[2]} & ${c2[2]} \\end{bmatrix}$, find the $(1, 2)$-entry of $AB$.`,
+        options, answer,
+        explanationAr: `العنصر $(1,2)$ ينتج من ضرب الصف الأول من $A$ في العمود الثاني من $B$: $(${r1[0]})(${c2[0]}) + (${r1[1]})(${c2[1]}) + (${r1[2]})(${c2[2]}) = ${val}$.`
+      };
+    }
+  },
+
+  // --- CH 3 ---
+  {
+    chapter: 3, diff: 'easy', topic: 'Determinant Properties',
+    build() {
+      const n = pick([2, 3, 4]);
+      const k = pick([2, 3, -2]);
+      const detA = pick([2, 3, 4, 5, -3]);
+      const val = Math.pow(k, n) * detA;
+      const { options, answer } = shuffleOptions(`$${val}$`, [
+        `$${k * detA}$`,
+        `$${Math.pow(k, n - 1) * detA}$`,
+        `$${-val}$`,
+        `$${val + k}$`
+      ]);
+      return {
+        prompt: `If $A$ is a $${n} \\times ${n}$ matrix with $\\det(A) = ${detA}$, find $\\det(${k}A)$.`,
+        options, answer,
+        explanationAr: `حسب الخاصية $\\det(kA) = k^n \\det(A)$: نجد $(${k})^{${n}} \\times (${detA}) = ${val}$.`
+      };
+    }
+  },
+  {
+    chapter: 3, diff: 'medium', topic: 'Determinant of kA^-1',
+    build() {
+      const n = pick([2, 3]);
+      const k = pick([2, 3]);
+      const detA = pick([5, 7, -5, -7, 11]);
+      const num = Math.pow(k, n);
+      const ans = `$${fmtFrac(num, detA)}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$${fmtFrac(k, detA)}$`,
+        `$${fmtFrac(detA, num)}$`,
+        `$${fmtFrac(-num, detA)}$`,
+        `$${fmtFrac(1, num * detA)}$`
+      ]);
+      return {
+        prompt: `Let $A$ be a $${n} \\times ${n}$ matrix with $\\det(A) = ${detA}$. Evaluate $\\det(${k}A^{-1})$.`,
+        options, answer,
+        explanationAr: `نستخدم $\\det(${k}A^{-1}) = ${k}^{${n}} \\cdot \\frac{1}{\\det(A)} = ${fmtFrac(num, detA)}$.`
+      };
+    }
+  },
+  {
+    chapter: 3, diff: 'medium', topic: 'Cofactor Calculation',
+    build() {
+      const M = [
+        [randInt(-3, 4), randInt(-3, 4), randInt(-3, 4)],
+        [randInt(-3, 4), randInt(-3, 4), randInt(-3, 4)],
+        [randInt(-3, 4), randInt(-3, 4), randInt(-3, 4)]
+      ];
+      const pos = pick([[1, 2], [2, 1], [2, 3], [3, 2], [1, 3]]);
+      const [ri, ci] = pos;
+      const rows = [0, 1, 2].filter(r => r !== ri - 1);
+      const cols = [0, 1, 2].filter(c => c !== ci - 1);
+      const minor = M[rows[0]][cols[0]] * M[rows[1]][cols[1]] - M[rows[0]][cols[1]] * M[rows[1]][cols[0]];
+      const sign = ((ri + ci) % 2 === 0) ? 1 : -1;
+      const cof = sign * minor;
+      const { options, answer } = shuffleOptions(`$${cof}$`, [
+        `$${-cof || 2}$`,
+        `$${cof + 3}$`,
+        `$${cof - 4}$`,
+        `$${minor + 2}$`
+      ]);
+      return {
+        prompt: `For $A = \\begin{bmatrix} ${M[0].join(' & ')} \\\\ ${M[1].join(' & ')} \\\\ ${M[2].join(' & ')} \\end{bmatrix}$, find the cofactor $C_{${ri}${ci}}$.`,
+        options, answer,
+        explanationAr: `بحذف الصف ${ri} والعمود ${ci} نحسب المحدد الأصغر $M_{${ri}${ci}} = ${minor}$. وبما أن $C_{${ri}${ci}} = (-1)^{${ri}+${ci}} M_{${ri}${ci}} = (${sign})(${minor}) = ${cof}$.`
+      };
+    }
+  },
+  {
+    chapter: 3, diff: 'hard', topic: 'Row Operations & Determinants',
+    build() {
+      const d = pick([3, 4, 5, 6, 7]);
+      const k1 = pick([-2, -3, 2, 3]);
+      const k2 = pick([2, -4, 5, -3]);
+      const swap = Math.random() < 0.5;
+      const ansVal = (swap ? -1 : 1) * k1 * d;
+      const row1 = swap ? `d & e & f` : `${k1}a & ${k1}b & ${k1}c`;
+      const row2 = swap ? `${k1}a & ${k1}b & ${k1}c` : `d & e & f`;
+      const row3 = `g ${k2 > 0 ? '+' : '-'} ${Math.abs(k2)}d & h ${k2 > 0 ? '+' : '-'} ${Math.abs(k2)}e & i ${k2 > 0 ? '+' : '-'} ${Math.abs(k2)}f`;
+      const { options, answer } = shuffleOptions(`$${ansVal}$`, [
+        `$${-ansVal}$`,
+        `$${ansVal * k2}$`,
+        `$${d * Math.abs(k2)}$`,
+        `$${ansVal + d}$`
+      ]);
+      return {
+        prompt: `Given $\\begin{vmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{vmatrix} = ${d}$, evaluate $\\begin{vmatrix} ${row1} \\\\ ${row2} \\\\ ${row3} \\end{vmatrix}$.`,
+        options, answer,
+        explanationAr: `إضافة مضاعف صف إلى صف آخر لا تغيّر المحدد. نسحب العامل $${k1}$ ${swap ? 'ونعكس الإشارة بسبب تبديل صفين' : ''} فنحصل على $${ansVal}$.`
+      };
+    }
+  },
+
+  // --- CH 4 ---
+  {
+    chapter: 4, diff: 'easy', topic: 'Dot Product & Orthogonality',
+    build() {
+      const a1 = nonZero(-4, 4), a2 = pick([1, -1, 2, -2]), a3 = nonZero(-4, 4);
+      const b1 = nonZero(-4, 4), b3 = nonZero(-4, 4);
+      // Make (a1*b1 + a3*b3) divisible by a2
+      const prod = a1 * b1 + a3 * b3;
+      const k = Math.round(-prod / a2);
+      const b3Adj = b3;
+      // Ensure exact orthogonality: adjust b1 if needed
+      const exactDot = a1 * b1 + a2 * k + a3 * b3Adj;
+      if (exactDot !== 0) {
+        // Use a2 = 1 for guaranteed integer k
+        const kk = -(a1 * b1 + a3 * b3);
+        const { options, answer } = shuffleOptions(`$k = ${kk}$`, [`$k = ${-kk || 1}$`, `$k = ${kk + 2}$`, `$k = ${kk - 3}$`, `$k = ${kk + 4}$`, `$k = ${kk - 1}$`]);
+        return {
+          prompt: `Find $k$ such that $\\mathbf{a} = \\langle ${a1}, 1, ${a3} \\rangle$ and $\\mathbf{b} = \\langle ${b1}, k, ${b3} \\rangle$ are orthogonal.`,
+          options, answer,
+          explanationAr: `للتعامد يجب أن يكون $\\mathbf{a}\\cdot\\mathbf{b} = 0$: أي $(${a1})(${b1}) + k + (${a3})(${b3}) = 0 \\implies k = ${kk}$.`
+        };
+      }
+      const { options, answer } = shuffleOptions(`$k = ${k}$`, [`$k = ${-k || 1}$`, `$k = ${k + 2}$`, `$k = ${k - 2}$`, `$k = ${k + 4}$`, `$k = ${k - 4}$`]);
+      return {
+        prompt: `Find $k$ such that $\\mathbf{a} = \\langle ${a1}, ${a2}, ${a3} \\rangle$ and $\\mathbf{b} = \\langle ${b1}, k, ${b3} \\rangle$ are orthogonal.`,
+        options, answer,
+        explanationAr: `للتعامد يجب أن يكون $\\mathbf{a}\\cdot\\mathbf{b} = 0$: أي $(${a1})(${b1}) + (${a2})k + (${a3})(${b3}) = 0 \\implies k = ${k}$.`
+      };
+    }
+  },
+  {
+    chapter: 4, diff: 'medium', topic: 'Unit Vector with Given Magnitude',
+    build() {
+      const triples = [[2, -1, 2, 3], [3, -6, 2, 7], [-6, -3, 6, 9], [1, 2, -2, 3], [4, 0, -3, 5]];
+      const [x, y, z, norm] = pick(triples);
+      const L = pick([2, 4, 5]);
+      const same = Math.random() < 0.65;
+      const sign = same ? 1 : -1;
+      const coef = fmtFrac(sign * L, norm);
+      const ans = `$${coef}\\langle ${x}, ${y}, ${z} \\rangle$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$${fmtFrac(-sign * L, norm)}\\langle ${x}, ${y}, ${z} \\rangle$`,
+        `$${sign * L}\\langle ${x}, ${y}, ${z} \\rangle$`,
+        `$${fmtFrac(sign, norm)}\\langle ${x}, ${y}, ${z} \\rangle$`
+      ]);
+      return {
+        prompt: `Find the vector $\\mathbf{b}$ that has the **${same ? 'same' : 'opposite'} direction** as $\\mathbf{a} = \\langle ${x}, ${y}, ${z} \\rangle$ and magnitude $${L}$.`,
+        options, answer,
+        explanationAr: `طول المتجه $\\|\\mathbf{a}\\| = \\sqrt{${x*x}+${y*y}+${z*z}} = ${norm}$. نضرب متجه الوحدة $\\frac{1}{${norm}}\\mathbf{a}$ في $${sign * L}$ (${same ? 'نفس الاتجاه' : 'عكس الاتجاه'}).`
+      };
+    }
+  },
+  {
+    chapter: 4, diff: 'medium', topic: 'Distance Point to Plane',
+    build() {
+      const a = nonZero(-4, 4), b = nonZero(-4, 4), c = nonZero(-4, 4);
+      const x0 = randInt(-2, 3), y0 = randInt(-2, 3), z0 = randInt(-2, 3);
+      let d = nonZero(-6, 6);
+      let num = Math.abs(a * x0 + b * y0 + c * z0 + d);
+      if (num === 0) { d += 3; num = Math.abs(a * x0 + b * y0 + c * z0 + d); }
+      const denSq = a*a + b*b + c*c;
+      const root = Math.sqrt(denSq);
+      const denStr = Number.isInteger(root) ? `${root}` : `\\sqrt{${denSq}}`;
+      const ans = Number.isInteger(root) ? `$${fmtFrac(num, root)}$` : `$\\dfrac{${num}}{${denStr}}$`;
+      const planeEq = `${fmtTerm(a,'x',true)}${fmtTerm(b,'y',false)}${fmtTerm(c,'z',false)}${fmtTerm(d,'',false)} = 0`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$\\dfrac{${num}}{${denSq}}$`,
+        `$\\dfrac{${num + 2}}{${denStr}}$`,
+        `$\\dfrac{${Math.abs(num - 3) || num + 4}}{${denStr}}$`,
+        `$${num}\\sqrt{${denSq}}$`
+      ]);
+      return {
+        prompt: `Find the distance from the point $P(${x0}, ${y0}, ${z0})$ to the plane $${planeEq}$.`,
+        options, answer,
+        explanationAr: `بقانون المسافة بين نقطة ومستوى: $h = \\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}} = \\frac{${num}}{${denStr}}$.`
+      };
+    }
+  },
+  {
+    chapter: 4, diff: 'medium', topic: 'Line Intersecting Coordinate Plane',
+    build() {
+      const t0 = nonZero(-3, 3);
+      const a = nonZero(-3, 3), b = nonZero(-3, 3), c = nonZero(-3, 3);
+      const x0 = randInt(-4, 4), y0 = randInt(-4, 4);
+      const z0 = -c * t0; // so z = 0 at t = t0
+      const xi = x0 + a * t0, yi = y0 + b * t0;
+      const ans = `$(${xi}, ${yi}, 0)$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$(${x0}, ${y0}, 0)$`,
+        `$(${x0 - a * t0}, ${y0 - b * t0}, 0)$`,
+        `$(${xi + a}, ${yi + b}, 0)$`,
+        `$(${xi}, ${-yi || yi + 2}, 0)$`
+      ]);
+      return {
+        prompt: `At what point does the line $x = ${x0}${fmtTerm(a,'t',false)},\\; y = ${y0}${fmtTerm(b,'t',false)},\\; z = ${z0}${fmtTerm(c,'t',false)}$ intersect the $xy$-plane?`,
+        options, answer,
+        explanationAr: `في المستوى $xy$ يكون $z = 0 \\implies ${z0}${fmtTerm(c,'t',false)} = 0 \\implies t = ${t0}$. وبالتعويض نجد النقطة $(${xi}, ${yi}, 0)$.`
+      };
+    }
+  },
+  {
+    chapter: 4, diff: 'medium', topic: 'Quadric Surfaces',
+    build() {
+      const a2 = pick([4, 9, 16]), b2 = pick([4, 9, 25]), c2 = pick([9, 16, 25]);
+      const types = [
+        { eq: `\\dfrac{x^2}{${a2}} + \\dfrac{y^2}{${b2}} + \\dfrac{z^2}{${c2}} = 1`, name: 'Ellipsoid', ar: 'جميع الحدود التربيعية موجبة وتساوي $1$ (سطح ناقصي Ellipsoid).' },
+        { eq: `\\dfrac{x^2}{${a2}} + \\dfrac{y^2}{${b2}} - \\dfrac{z^2}{${c2}} = 1`, name: 'Hyperboloid of one sheet', ar: 'إشارة سالبة واحدة فقط والطرف الأيمن $1$ (سطح زائد ذو شريحة واحدة).' },
+        { eq: `-\\dfrac{x^2}{${a2}} - \\dfrac{y^2}{${b2}} + \\dfrac{z^2}{${c2}} = 1`, name: 'Hyperboloid of two sheets', ar: 'إشارتان سالبتان والطرف الأيمن $1$ (سطح زائد ذو شريحتين).' },
+        { eq: `\\dfrac{x^2}{${a2}} + \\dfrac{y^2}{${b2}} - \\dfrac{z^2}{${c2}} = 0`, name: 'Cone', ar: 'إشارة سالبة واحدة والطرف الأيمن يساوي $0$ (مخروط Cone).' },
+        { eq: `\\dfrac{x^2}{${a2}} + \\dfrac{y^2}{${b2}} = ${pick([2,3,4])}z`, name: 'Paraboloid', ar: 'حدان تربيعيان موجبان والحد الثالث خطي (سطح مكافئي Paraboloid).' }
+      ];
+      const chosen = pick(types);
+      const others = types.filter(t => t.name !== chosen.name).map(t => t.name);
+      const { options, answer } = shuffleOptions(chosen.name, others);
+      return {
+        prompt: `Identify the quadric surface represented by the equation $$${chosen.eq}.$$`,
+        options, answer,
+        explanationAr: chosen.ar
+      };
+    }
+  },
+  {
+    chapter: 4, diff: 'hard', topic: 'Area of Parallelogram (Cross Product)',
+    build() {
+      const u = [nonZero(-3, 3), nonZero(-3, 3), randInt(-2, 2)];
+      const v = [randInt(-2, 2), nonZero(-3, 3), nonZero(-3, 3)];
+      const cx = u[1]*v[2] - u[2]*v[1];
+      const cy = -(u[0]*v[2] - u[2]*v[0]);
+      const cz = u[0]*v[1] - u[1]*v[0];
+      const normSq = cx*cx + cy*cy + cz*cz;
+      if (normSq === 0) return GENERATORS[11].build();
+      const root = Math.sqrt(normSq);
+      const ans = Number.isInteger(root) ? `$${root}$` : `$\\sqrt{${normSq}}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$\\dfrac{1}{2}\\sqrt{${normSq}}$`,
+        `$${normSq}$`,
+        `$\\sqrt{${normSq + 5}}$`,
+        `$\\sqrt{${Math.abs(normSq - 4) || normSq + 9}}$`
+      ]);
+      return {
+        prompt: `Find the area of the parallelogram determined by $\\mathbf{u} = \\langle ${u.join(', ')} \\rangle$ and $\\mathbf{v} = \\langle ${v.join(', ')} \\rangle$.`,
+        options, answer,
+        explanationAr: `مساحة متوازي الأضلاع هي $\\|\\mathbf{u}\\times\\mathbf{v}\\|$. نجد $\\mathbf{u}\\times\\mathbf{v} = \\langle ${cx}, ${cy}, ${cz} \\rangle$، وطوله $\\sqrt{${cx*cx}+${cy*cy}+${cz*cz}} = ${Number.isInteger(root) ? root : '\\sqrt{'+normSq+'}'}$.`
+      };
+    }
+  },
+
+  // --- CH 5 ---
+  {
+    chapter: 5, diff: 'easy', topic: 'Domain of Vector Function',
+    build() {
+      const a = randInt(1, 6);
+      const flip = Math.random() < 0.5;
+      const expr = flip ? `\\sqrt{${a} - t}` : `\\sqrt{t - ${a}}`;
+      const ans = flip ? `$(-\\infty, ${a}]$` : `$[${a}, \\infty)$`;
+      const { options, answer } = shuffleOptions(ans, [
+        flip ? `$(-\\infty, ${a})$` : `$(${a}, \\infty)$`,
+        flip ? `$[${a}, \\infty)$` : `$(-\\infty, ${a}]$`,
+        `$(-\\infty, \\infty)$`
+      ]);
+      return {
+        prompt: `Find the domain of $\\mathbf{r}(t) = t^2\\mathbf{i} + ${expr}\\,\\mathbf{j} + (2t+1)\\mathbf{k}$.`,
+        options, answer,
+        explanationAr: `يشترط أن يكون ما تحت الجذر التربيعي غير سالب: $${flip ? `${a} - t \\ge 0 \\implies t \\le ${a}` : `t - ${a} \\ge 0 \\implies t \\ge ${a}`}$.`
+      };
+    }
+  },
+  {
+    chapter: 5, diff: 'easy', topic: 'Velocity & Acceleration',
+    build() {
+      const a = randInt(1, 4), b = randInt(1, 3), c = randInt(1, 4);
+      const t0 = pick([1, 2]);
+      const askAcc = Math.random() < 0.5;
+      const vx = a, vy = 2 * b * t0, vz = 3 * c * t0 * t0;
+      const ax = 0, ay = 2 * b, az = 6 * c * t0;
+      const vec = askAcc ? [ax, ay, az] : [vx, vy, vz];
+      const ans = `$\\langle ${vec.join(', ')} \\rangle$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$\\langle ${askAcc ? [vx, vy, vz].join(', ') : [ax, ay, az].join(', ')} \\rangle$`,
+        `$\\langle ${vec[0] + 1}, ${vec[1]}, ${vec[2]} \\rangle$`,
+        `$\\langle ${vec[0]}, ${vec[1] + 2}, ${vec[2] - 1} \\rangle$`
+      ]);
+      return {
+        prompt: `If $\\mathbf{r}(t) = \\langle ${a}t, ${b}t^2, ${c}t^3 \\rangle$, find the **${askAcc ? 'acceleration' : 'velocity'}** vector at $t = ${t0}$.`,
+        options, answer,
+        explanationAr: askAcc
+          ? `متجه التسارع هو المشتقة الثانية $\\mathbf{a}(t) = \\mathbf{r}''(t) = \\langle 0, ${2*b}, ${6*c}t \\rangle$، وعند $t = ${t0}$ يساوي $\\langle ${ax}, ${ay}, ${az} \\rangle$.`
+          : `متجه السرعة هو المشتقة الأولى $\\mathbf{v}(t) = \\mathbf{r}'(t) = \\langle ${a}, ${2*b}t, ${3*c}t^2 \\rangle$، وعند $t = ${t0}$ يساوي $\\langle ${vx}, ${vy}, ${vz} \\rangle$.`
+      };
+    }
+  },
+  {
+    chapter: 5, diff: 'medium', topic: 'Limits of Vector Functions',
+    build() {
+      const k = pick([2, 3, 4, 5]);
+      const a = randInt(1, 6), b = randInt(2, 5);
+      const ans = `$${a}\\mathbf{i} + ${b}\\mathbf{j} + ${k}\\mathbf{k}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$${a}\\mathbf{i} + ${b}\\mathbf{j} + \\mathbf{k}$`,
+        `$${a}\\mathbf{i} + \\mathbf{j} + ${k}\\mathbf{k}$`,
+        `$0$`,
+        `$${a}\\mathbf{i} + ${b}\\mathbf{j} + \\dfrac{1}{${k}}\\mathbf{k}$`
+      ]);
+      return {
+        prompt: `Evaluate $\\displaystyle\\lim_{t \\to 0} \\left[ (${a} - 3t)\\mathbf{i} + ${b}e^{2t}\\mathbf{j} + \\frac{\\sin(${k}t)}{t}\\mathbf{k} \\right]$.`,
+        options, answer,
+        explanationAr: `نحسب نهاية كل مركبة عند $t \\to 0$: الأولى تساوي $${a}$، والثانية $${b}e^0 = ${b}$، والثالثة $\\lim_{t\\to 0}\\frac{\\sin(${k}t)}{t} = ${k}$.`
+      };
+    }
+  },
+  {
+    chapter: 5, diff: 'medium', topic: 'Curvature of Plane Curve',
+    build() {
+      const a = pick([1, 2, 3]);
+      const n = pick([2, 3]);
+      const x0 = 1;
+      const y1 = a * n * Math.pow(x0, n - 1);
+      const y2 = a * n * (n - 1) * Math.pow(x0, n - 2);
+      const base = 1 + y1 * y1;
+      const ans = `$\\dfrac{${y2}}{${base}^{3/2}}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$\\dfrac{${y1}}{${base}^{3/2}}$`,
+        `$\\dfrac{${base}^{3/2}}{${y2}}$`,
+        `$\\dfrac{${y2}}{${1 + y1}^{3/2}}$`,
+        `$\\dfrac{${y2 + 2}}{${base}^{3/2}}$`,
+        `$\\dfrac{${y2}}{${base}^{1/2}}$`
+      ]);
+      return {
+        prompt: `Find the curvature $\\kappa$ of the curve $y = ${a === 1 ? '' : a}x^${n}$ at $x = 1$.`,
+        options, answer,
+        explanationAr: `نجد $y'(1) = ${y1}$ و $y''(1) = ${y2}$. بالتعويض في $\\kappa = \\frac{|y''|}{[1+(y')^2]^{3/2}}$ نحصل على $\\frac{${y2}}{${base}^{3/2}}$.`
+      };
+    }
+  },
+
+  // --- CH 6 (Strictly NO Lagrange Multipliers) ---
+  {
+    chapter: 6, diff: 'easy', topic: 'First Partial Derivatives',
+    build() {
+      const a = randInt(2, 5), b = randInt(2, 5), c = randInt(2, 5);
+      const x0 = pick([1, -1, 2]), y0 = pick([1, 2]);
+      const askX = Math.random() < 0.5;
+      // f(x,y) = a x^2 y + b y^3 - c x
+      const fxVal = 2 * a * x0 * y0 - c;
+      const fyVal = a * x0 * x0 + 3 * b * y0 * y0;
+      const val = askX ? fxVal : fyVal;
+      const { options, answer } = shuffleOptions(`$${val}$`, [
+        `$${askX ? fyVal === val ? val + 4 : fyVal : fxVal === val ? val + 4 : fxVal}$`,
+        `$${val + 2}$`,
+        `$${-val || 3}$`,
+        `$${val - 3}$`
+      ]);
+      return {
+        prompt: `If $f(x, y) = ${a}x^2y + ${b}y^3 - ${c}x$, evaluate $${askX ? 'f_x' : 'f_y'}(${x0}, ${y0})$.`,
+        options, answer,
+        explanationAr: askX
+          ? `نشتق بالنسبة لـ $x$ مع تثبيت $y$: $f_x = ${2*a}xy - ${c}$. بالتعويض بـ $(${x0}, ${y0})$ نحصل على $${val}$.`
+          : `نشتق بالنسبة لـ $y$ مع تثبيت $x$: $f_y = ${a}x^2 + ${3*b}y^2$. بالتعويض بـ $(${x0}, ${y0})$ نحصل على $${val}$.`
+      };
+    }
+  },
+  {
+    chapter: 6, diff: 'medium', topic: 'Gradient & Max Rate of Increase',
+    build() {
+      const a = pick([1, 2, 3]), b = pick([1, 2, 3]), c = pick([2, 4, 6]);
+      const x0 = pick([1, 2]), y0 = pick([-1, 1, 2]);
+      // f(x,y,z) = a x^2 + b y^2 - c z
+      const gx = 2 * a * x0, gy = 2 * b * y0, gz = -c;
+      const sq = gx*gx + gy*gy + gz*gz;
+      const root = Math.sqrt(sq);
+      const ans = Number.isInteger(root) ? `$${root}$` : `$\\sqrt{${sq}}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        Number.isInteger(root) ? `$-${root}$` : `$-\\sqrt{${sq}}$`,
+        `$${sq}$`,
+        `$\\sqrt{${sq + 4}}$`,
+        `$${Math.abs(gx + gy + gz) || 5}$`
+      ]);
+      return {
+        prompt: `Find the **maximum rate of increase** of $f(x, y, z) = ${a === 1 ? '' : a}x^2 + ${b === 1 ? '' : b}y^2 - ${c}z$ at $P(${x0}, ${y0}, 1)$.`,
+        options, answer,
+        explanationAr: `أقصى معدل زيادة هو معيار التدرج $\\|\\nabla f\\|$. نجد $\\nabla f = \\langle ${gx}, ${gy}, ${gz} \\rangle$، ومعياره $\\sqrt{${gx*gx}+${gy*gy}+${gz*gz}} = ${Number.isInteger(root) ? root : '\\sqrt{'+sq+'}'}$.`
+      };
+    }
+  },
+  {
+    chapter: 6, diff: 'medium', topic: 'Directional Derivative',
+    build() {
+      const triples = [[3, 4, 5], [4, -3, 5], [-3, 4, 5], [5, 12, 13]];
+      const [u1, u2, mag] = pick(triples);
+      const a = pick([1, 2, 3]), b = pick([1, 2, 3]);
+      const x0 = pick([1, 2]), y0 = pick([1, -1, 2]);
+      // f(x,y) = a x^2 y + b y^2
+      const fx = 2 * a * x0 * y0;
+      const fy = a * x0 * x0 + 2 * b * y0;
+      const num = fx * u1 + fy * u2;
+      const ans = `$${fmtFrac(num, mag)}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$${num}$`,
+        `$${fmtFrac(fx * u1 - fy * u2 === num ? num + 2 : fx * u1 - fy * u2, mag)}$`,
+        `$${fmtFrac(-num || 3, mag)}$`,
+        `$${fmtFrac(num + mag, mag)}$`
+      ]);
+      return {
+        prompt: `Find the directional derivative $D_{\\mathbf{u}}f$ of $f(x, y) = ${a === 1 ? '' : a}x^2y + ${b === 1 ? '' : b}y^2$ at $P(${x0}, ${y0})$ in the direction of $\\mathbf{a} = ${u1}\\mathbf{i}${fmtTerm(u2, '\\mathbf{j}', false)}$.`,
+        options, answer,
+        explanationAr: `متجه الوحدة $\\mathbf{u} = \\frac{1}{${mag}}\\langle ${u1}, ${u2} \\rangle$ والتدرج $\\nabla f(${x0}, ${y0}) = \\langle ${fx}, ${fy} \\rangle$. إذن $D_{\\mathbf{u}}f = \\nabla f \\cdot \\mathbf{u} = ${fmtFrac(num, mag)}$.`
+      };
+    }
+  },
+  {
+    chapter: 6, diff: 'medium', topic: 'Total Differential Approximation',
+    build() {
+      const a = pick([2, 3, 4]), b = pick([1, 2, 3]);
+      const x0 = 1, y0 = 2;
+      const dx = 0.02, dy = -0.01;
+      // f(x,y) = a x^2 - b x y
+      const fx = 2 * a * x0 - b * y0;
+      const fy = -b * x0;
+      const dw = +(fx * dx + fy * dy).toFixed(4);
+      const ans = `$${dw}$`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$${+(fx * dx - fy * dy).toFixed(4)}$`,
+        `$${+(-dw || 0.05).toFixed(4)}$`,
+        `$${+(dw + 0.04).toFixed(4)}$`,
+        `$${+(dw * 2 || 0.08).toFixed(4)}$`
+      ]);
+      return {
+        prompt: `Use the total differential $dw$ to approximate the change in $w = ${a}x^2 - ${b === 1 ? '' : b}xy$ as $(x, y)$ changes from $(1, 2)$ to $(1.02, 1.99)$.`,
+        options, answer,
+        explanationAr: `نحسب $dw = f_x dx + f_y dy = (${2*a}x - ${b === 1 ? '' : b}y)dx + (-${b === 1 ? '' : b}x)dy$. عند $(1,2)$ مع $dx = 0.02, dy = -0.01$ نجد $dw = (${fx})(0.02) + (${fy})(-0.01) = ${dw}$.`
+      };
+    }
+  },
+  {
+    chapter: 6, diff: 'hard', topic: 'Second Derivative Test (Local Extrema)',
+    build() {
+      const cases = [
+        { fxx: 6, fyy: 4, fxy: 2, label: 'Local minimum', ar: 'لأن $D = (6)(4) - 2^2 = 20 > 0$ و $f_{xx} = 6 > 0$ فهي نقطة صغرى محلية (Local minimum).' },
+        { fxx: -4, fyy: -6, fxy: 3, label: 'Local maximum', ar: 'لأن $D = (-4)(-6) - 3^2 = 15 > 0$ و $f_{xx} = -4 < 0$ فهي نقطة عظمى محلية (Local maximum).' },
+        { fxx: 2, fyy: 3, fxy: 4, label: 'Saddle point', ar: 'لأن $D = (2)(3) - 4^2 = -10 < 0$ فهي نقطة سرج (Saddle point).' },
+        { fxx: 4, fyy: 9, fxy: 6, label: 'The test fails (inconclusive)', ar: 'لأن $D = (4)(9) - 6^2 = 0$ فإن اختبار المشتقة الثانية يفشل ولا يحدد نوع النقطة.' }
+      ];
+      const chosen = pick(cases);
+      const others = cases.filter(c => c.label !== chosen.label).map(c => c.label);
+      const { options, answer } = shuffleOptions(chosen.label, others);
+      return {
+        prompt: `At a critical point $(a, b)$ of $f(x, y)$, we have $f_{xx}(a, b) = ${chosen.fxx}$, $f_{yy}(a, b) = ${chosen.fyy}$, and $f_{xy}(a, b) = ${chosen.fxy}$. What does the Second Derivative Test conclude?`,
+        options, answer,
+        explanationAr: chosen.ar
+      };
+    }
+  },
+  {
+    chapter: 6, diff: 'hard', topic: 'Two-Paths Limit Test',
+    build() {
+      const k = pick([2, 3, 4]);
+      const p1 = fmtFrac(1, 2);
+      const p2 = fmtFrac(k, 1 + k * k);
+      const ans = `Does not exist (gives $${p1}$ and $${p2}$)`;
+      const { options, answer } = shuffleOptions(ans, [
+        `$0$`,
+        `$${p1}$`,
+        `Does not exist (gives $1$ and $${k}$)`
+      ]);
+      return {
+        prompt: `Determine $\\displaystyle\\lim_{(x,y) \\to (0,0)} \\frac{xy}{x^2 + y^2}$ using the two-paths test along $y = x$ and $y = ${k}x$.`,
+        options, answer,
+        explanationAr: `على المسار $y = x$ تكون النهاية $${p1}$، وعلى المسار $y = ${k}x$ تكون $\\frac{${k}x^2}{(1+${k*k})x^2} = ${p2}$. لاختلاف النهايتين فإن النهاية غير موجودة.`
+      };
+    }
+  }
+];
+
+function generateDynamicQuestion(filterChapters = [1,2,3,4,5,6], filterDiff = 'all') {
+  let pool = GENERATORS.filter(g => filterChapters.includes(g.chapter));
+  if (filterDiff !== 'all') {
+    const byDiff = pool.filter(g => g.diff === filterDiff);
+    if (byDiff.length > 0) pool = byDiff;
+  }
+  if (pool.length === 0) pool = GENERATORS;
+  const gen = pick(pool);
+  const q = gen.build();
+  return {
+    id: `DYN-${dynCounter++}`,
+    chapter: gen.chapter,
+    topic: gen.topic,
+    diff: gen.diff,
+    source: 'dynamic',
+    ...q
+  };
+}
+
+function generateDynamicExam(selectedChapters = [1,2,3,4,5,6], count = 20) {
+  const chapters = selectedChapters.length > 0 ? selectedChapters : [1,2,3,4,5,6];
+  const questions = [];
+  // Distribute evenly across selected chapters so the 20-question final is balanced
+  for (let i = 0; i < count; i++) {
+    const ch = chapters[i % chapters.length];
+    questions.push(generateDynamicQuestion([ch], 'all'));
+  }
+  // Shuffle order slightly
+  for (let i = questions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [questions[i], questions[j]] = [questions[j], questions[i]];
+  }
+  return questions;
+}
+
+// ============================================================================
+// 4. CERTIFIED EXAMS CATALOG (4 Full 20-Question Final Exams)
+// ============================================================================
+function getCertifiedExams() {
+  const easy20 = CERTIFIED_BANK.slice(0, 20).map(q => ({ ...q, source: 'bank' }));
+  const med20 = CERTIFIED_BANK.slice(20, 40).map(q => ({ ...q, source: 'bank' }));
+  const hard20 = CERTIFIED_BANK.slice(40, 60).map(q => ({ ...q, source: 'bank' }));
+  // Mixed official simulation: balanced 6 easy + 8 medium + 6 hard across all 6 chapters
+  const mixed20 = [
+    ...easy20.filter((_, idx) => [0, 4, 7, 11, 16, 18].includes(idx)),
+    ...med20.filter((_, idx) => [1, 2, 5, 7, 10, 14, 17, 19].includes(idx)),
+    ...hard20.filter((_, idx) => [2, 5, 8, 12, 16, 19].includes(idx))
+  ];
+  return [
+    {
+      id: 'cert-1',
+      title: 'الاختبار البنكي المعتمد ١ — التأسيسي',
+      subtitle: 'Unit 1: Foundational Final (Q1 – Q20)',
+      badge: 'سهل',
+      badgeClass: 'bg-emerald-100 text-emerald-800',
+      description: 'يغطي المفاهيم الأساسية في الفصول 1 إلى 6 بشكل مباشر ومثالي لبداية المراجعة.',
+      questions: easy20
+    },
+    {
+      id: 'cert-2',
+      title: 'الاختبار البنكي المعتمد ٢ — القياسي',
+      subtitle: 'Unit 2: Standard Exam Level (Q21 – Q40)',
+      badge: 'متوسط',
+      badgeClass: 'bg-amber-100 text-amber-800',
+      description: 'مسائل بمستوى الاختبارات النهائية المعتادة في ريض 107 تغطي جميع الفصول.',
+      questions: med20
+    },
+    {
+      id: 'cert-3',
+      title: 'الاختبار البنكي المعتمد ٣ — المتقدم',
+      subtitle: 'Unit 3: Challenge Final (Q41 – Q60 بدون لاقرانج)',
+      badge: 'صعب',
+      badgeClass: 'bg-rose-100 text-rose-800',
+      description: 'مسائل متعددة الخطوات ومعاملات مجهولة مع استبدال سؤال لاقرانج بسؤال القيم القصوى المحلية.',
+      questions: hard20
+    },
+    {
+      id: 'cert-4',
+      title: 'الاختبار البنكي المعتمد ٤ — محاكاة النهائي الشامل',
+      subtitle: 'Mixed Official Final Simulation (20 Qs)',
+      badge: 'متدرج الصعوبة',
+      badgeClass: 'bg-indigo-100 text-indigo-800',
+      description: 'توزيعة واقعية تحاكي الاختبار النهائي: 6 أسئلة سهلة + 8 متوسطة + 6 صعبة من البنك المعتمد.',
+      questions: mixed20
+    }
+  ];
+}
+
+// ============================================================================
+// 5. APPLICATION STATE & STORAGE
+// ============================================================================
+const STORAGE_KEY = 'math107_exam_history_v1';
+
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveHistory(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+  } catch (e) {}
+}
+
+const state = {
+  view: 'home', // 'home' | 'exam' | 'results' | 'quick' | 'history'
+  selectedChapters: [1, 2, 3, 4, 5, 6],
+  exam: null, // { id, title, mode: 'exam'|'practice', questions, currentIndex, answers: {}, flagged: {}, secondsLeft, totalSeconds, paused, startedAt }
+  lastResult: null,
+  reviewFilter: 'all', // 'all' | 'wrong' | 'correct'
+  showScratchpad: false,
+  scratchText: '',
+  quick: {
+    chapter: 'all',
+    diff: 'all',
+    currentQ: null,
+    selected: null,
+    streak: 0,
+    solved: 0,
+    correct: 0
+  },
+  history: loadHistory(),
+  timerHandle: null,
+  chartInstance: null
+};
+
+// ============================================================================
+// 6. HELPERS: KATEX, TOAST, MODAL, TIMER
+// ============================================================================
+function renderMath(el) {
+  if (!el || typeof renderMathInElement !== 'function') return;
+  try {
+    renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  } catch (e) {}
+}
+
+function refreshIcons() {
+  if (typeof lucide !== 'undefined' && lucide.createIcons) {
+    lucide.createIcons();
+  }
+}
+
+function showToast(msg) {
+  const box = document.getElementById('toast-box');
+  box.textContent = msg;
+  box.classList.remove('hidden');
+  box.classList.add('flex');
+  clearTimeout(box._t);
+  box._t = setTimeout(() => {
+    box.classList.add('hidden');
+    box.classList.remove('flex');
+  }, 2600);
+}
+
+function openModal(title, body, onConfirm, confirmLabel = 'تأكيد التسليم') {
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').textContent = body;
+  const confirmBtn = document.getElementById('modal-confirm-btn');
+  confirmBtn.textContent = confirmLabel;
+  overlay.classList.remove('hidden');
+  overlay.classList.add('flex');
+  const close = () => {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+  };
+  document.getElementById('modal-cancel-btn').onclick = close;
+  confirmBtn.onclick = () => { close(); onConfirm(); };
+}
+
+function stopTimer() {
+  if (state.timerHandle) {
+    clearInterval(state.timerHandle);
+    state.timerHandle = null;
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  state.timerHandle = setInterval(() => {
+    if (!state.exam || state.view !== 'exam' || state.exam.paused) return;
+    if (state.exam.secondsLeft > 0) {
+      state.exam.secondsLeft--;
+      const timerEl = document.getElementById('exam-timer-display');
+      if (timerEl) {
+        timerEl.textContent = formatTime(state.exam.secondsLeft);
+        if (state.exam.secondsLeft <= 300) {
+          timerEl.classList.add('text-rose-600');
+        }
+      }
+    } else {
+      stopTimer();
+      showToast('انتهى الوقت! تم تسليم الاختبار تلقائياً.');
+      submitExam();
+    }
+  }, 1000);
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function formatBold(str) {
+  return str.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-slate-900">$1</strong>');
+}
+
+function getChapterMeta(chId) {
+  return CHAPTERS.find(c => c.id === chId) || CHAPTERS[0];
+}
+
+// ============================================================================
+// 7. EXAM LIFECYCLE ACTIONS
+// ============================================================================
+function startCertifiedExam(certId, mode = 'exam') {
+  const examDef = getCertifiedExams().find(e => e.id === certId);
+  if (!examDef) return;
+  launchExam({
+    id: examDef.id,
+    title: examDef.title,
+    mode,
+    questions: examDef.questions.map(q => ({ ...q })),
+    totalSeconds: 60 * 60
+  });
+}
+
+function startDynamicFinalExam(mode = 'exam') {
+  const qs = generateDynamicExam(state.selectedChapters, 20);
+  const chLabel = state.selectedChapters.length === 6
+    ? 'شامل الفصول 1–6 (بدون لاقرانج)'
+    : `مخصص: فصول (${state.selectedChapters.join('، ')})`;
+  launchExam({
+    id: `dyn-exam-${Date.now()}`,
+    title: `اختبار نهائي ذكي متجدد — ${chLabel}`,
+    mode,
+    questions: qs,
+    totalSeconds: 60 * 60
+  });
+}
+
+function launchExam({ id, title, mode, questions, totalSeconds }) {
+  stopTimer();
+  state.exam = {
+    id,
+    title,
+    mode,
+    questions,
+    currentIndex: 0,
+    answers: {},
+    flagged: {},
+    secondsLeft: totalSeconds,
+    totalSeconds,
+    paused: false,
+    startedAt: Date.now()
+  };
+  state.showScratchpad = false;
+  state.scratchText = '';
+  state.view = 'exam';
+  render();
+  if (mode === 'exam') startTimer();
+}
+
+function submitExam() {
+  if (!state.exam) return;
+  stopTimer();
+  const { id, title, mode, questions, answers, totalSeconds, secondsLeft } = state.exam;
+  let correctCount = 0;
+  const byChapter = {};
+  CHAPTERS.forEach(c => { byChapter[c.id] = { total: 0, correct: 0 }; });
+
+  questions.forEach((q, idx) => {
+    const userAns = answers[idx];
+    const isCorrect = userAns === q.answer;
+    if (isCorrect) correctCount++;
+    if (byChapter[q.chapter]) {
+      byChapter[q.chapter].total++;
+      if (isCorrect) byChapter[q.chapter].correct++;
+    }
+  });
+
+  const elapsed = Math.max(1, totalSeconds - secondsLeft);
+  const percent = Math.round((correctCount / questions.length) * 100);
+  const record = {
+    attemptId: Date.now(),
+    examId: id,
+    title,
+    mode,
+    score: correctCount,
+    total: questions.length,
+    percent,
+    elapsed,
+    dateStr: new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+    byChapter
+  };
+
+  state.history.unshift(record);
+  saveHistory(state.history);
+  state.lastResult = { record, questions, answers: { ...answers } };
+  state.reviewFilter = 'all';
+  state.view = 'results';
+  render();
+}
+
+// ============================================================================
+// 8. VIEW RENDERERS
+// ============================================================================
+function updateNavTabs() {
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    const target = btn.getAttribute('data-nav');
+    const active = (state.view === target) || (target === 'home' && (state.view === 'exam' || state.view === 'results'));
+    btn.className = `nav-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${
+      active ? 'bg-[#0f294a] text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'
+    }`;
+  });
+}
+
+function render() {
+  updateNavTabs();
+  const root = document.getElementById('app-root');
+  if (state.view === 'home') renderHome(root);
+  else if (state.view === 'exam') renderExam(root);
+  else if (state.view === 'results') renderResults(root);
+  else if (state.view === 'quick') renderQuick(root);
+  else if (state.view === 'history') renderHistory(root);
+  refreshIcons();
+}
+
+// ---------- HOME VIEW ----------
+function renderHome(root) {
+  const certExams = getCertifiedExams();
+  const bestScores = {};
+  state.history.forEach(h => {
+    if (!bestScores[h.examId] || h.percent > bestScores[h.examId]) {
+      bestScores[h.examId] = h.percent;
+    }
+  });
+
+  root.innerHTML = `
+    <div class="space-y-8 fade-in">
+      <!-- Hero Banner -->
+      <section class="rounded-3xl bg-gradient-to-bl from-[#0f294a] via-[#153b63] to-[#0f766e] text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+        <div class="max-w-3xl relative z-10">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur px-3 py-1 rounded-full text-xs font-bold mb-4">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300"></i>
+            <span>منهج ريض 107 — جامعة الملك سعود • 20 سؤالاً لكل اختبار نهائي • لاقرانج محذوف</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-snug mb-3">
+            منصة بنك الاختبارات التفاعلية لـ MATH 107
+          </h1>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
+            تدرّب على <strong>4 اختبارات بنكية معتمدة</strong> (60 سؤالاً من البنك الرسمي)، أو أنشئ <strong>اختباراً نهائياً ذكياً متجدداً من 20 سؤالاً</strong> بأرقام ومسائل جديدة في كل مرة تغطي الفصول 1 إلى 6 بالكامل مع شرح الحل خطوة بخطوة بالعربية.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button id="hero-dyn-exam-btn" class="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition shadow-md flex items-center gap-2">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+              <span>توليد اختبار نهائي جديد (20 سؤالاً)</span>
+            </button>
+            <button id="hero-quick-btn" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition border border-white/25 flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>توليد سؤال عشوائي فوري</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certified Bank Exams (4 Full 20-Question Exams) -->
+      <section>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">الاختبارات البنكية المعتمدة (20 سؤالاً لكل اختبار)</h2>
+            <p class="text-sm text-slate-500">اختر وضع <strong>الامتحان</strong> لمحاكاة الوقت والدرجة النهائية، أو وضع <strong>التدريب</strong> لرؤية الشرح العربي فور كل سؤال.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          ${certExams.map(ex => {
+            const best = bestScores[ex.id];
+            return `
+              <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-slate-300 transition">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${ex.badgeClass}">${ex.badge}</span>
+                    ${best !== undefined ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">أعلى درجة: ${best}%</span>` : '<span class="text-xs text-slate-400 font-semibold">20 سؤالاً • 60 دقيقة</span>'}
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-900">${ex.title}</h3>
+                  <div class="text-xs font-semibold text-slate-400 ltr-math mt-0.5 mb-2">${ex.subtitle}</div>
+                  <p class="text-sm text-slate-600 leading-relaxed mb-4">${ex.description}</p>
+                </div>
+                <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+                  <button data-start-cert="${ex.id}" data-mode="exam" class="flex-1 py-2.5 px-3 rounded-xl bg-[#0f294a] hover:bg-[#173b66] text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                    <span>بدء الامتحان</span>
+                  </button>
+                  <button data-start-cert="${ex.id}" data-mode="practice" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    <span>وضع التدريب</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+
+      <!-- Custom Dynamic 20-Question Final Builder -->
+      <section class="glass-card rounded-2xl p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-5 h-5 text-teal-700"></i>
+              <span>مولّد الاختبارات النهائية الذكي (20 سؤالاً بأرقام متجددة)</span>
+            </h2>
+            <p class="text-sm text-slate-500 mt-0.5">حدّد الفصول التي تريد تضمينها، وسيُنشئ النظام 20 سؤالاً جديداً غير مكرر مع التحقق الرياضي التلقائي (مضاعفات لاقرانج مستبعدة دائماً).</p>
+          </div>
+          <button id="toggle-all-ch-btn" class="text-xs font-bold text-teal-700 hover:text-teal-900 underline">
+            ${state.selectedChapters.length === 6 ? 'إلغاء تحديد الكل' : 'تحديد كل الفصول'}
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
+          ${CHAPTERS.map(ch => {
+            const checked = state.selectedChapters.includes(ch.id);
+            return `
+              <label class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition ${checked ? 'bg-teal-50/70 border-teal-300' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
+                <input type="checkbox" data-ch-toggle="${ch.id}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-teal-700 rounded" />
+                <div class="leading-tight">
+                  <div class="text-sm font-bold text-slate-800">${ch.nameAr}</div>
+                  <div class="text-[11px] text-slate-500 ltr-math">${ch.nameEn}</div>
+                </div>
+              </label>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="build-dyn-exam-btn" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition flex items-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            <span>إنشاء اختبار نهائي متجدد (20 سؤالاً — وضع الامتحان)</span>
+          </button>
+          <button id="build-dyn-practice-btn" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-bold transition flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>إنشاء 20 سؤالاً (وضع التدريب الفوري)</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
+
+  document.getElementById('hero-dyn-exam-btn').addEventListener('click', () => {
+    state.selectedChapters = [1, 2, 3, 4, 5, 6];
+    startDynamicFinalExam('exam');
+  });
+  document.getElementById('hero-quick-btn').addEventListener('click', () => {
+    state.view = 'quick';
+    if (!state.quick.currentQ) state.quick.currentQ = generateDynamicQuestion();
+    render();
+  });
+
+  root.querySelectorAll('[data-start-cert]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      startCertifiedExam(btn.getAttribute('data-start-cert'), btn.getAttribute('data-mode'));
+    });
+  });
+
+  root.querySelectorAll('[data-ch-toggle]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const id = Number(cb.getAttribute('data-ch-toggle'));
+      if (cb.checked) {
+        if (!state.selectedChapters.includes(id)) state.selectedChapters.push(id);
+      } else {
+        state.selectedChapters = state.selectedChapters.filter(x => x !== id);
+      }
+      state.selectedChapters.sort((a, b) => a - b);
+      render();
+    });
+  });
+
+  document.getElementById('toggle-all-ch-btn').addEventListener('click', () => {
+    state.selectedChapters = state.selectedChapters.length === 6 ? [1] : [1, 2, 3, 4, 5, 6];
+    render();
+  });
+
+  document.getElementById('build-dyn-exam-btn').addEventListener('click', () => {
+    if (state.selectedChapters.length === 0) {
+      showToast('يرجى تحديد فصل واحد على الأقل.');
+      return;
+    }
+    startDynamicFinalExam('exam');
+  });
+  document.getElementById('build-dyn-practice-btn').addEventListener('click', () => {
+    if (state.selectedChapters.length === 0) {
+      showToast('يرجى تحديد فصل واحد على الأقل.');
+      return;
+    }
+    startDynamicFinalExam('practice');
+  });
+}
+
+// ---------- EXAM RUNNER VIEW ----------
+function renderExam(root) {
+  const ex = state.exam;
+  if (!ex) { state.view = 'home'; render(); return; }
+  const idx = ex.currentIndex;
+  const q = ex.questions[idx];
+  const ch = getChapterMeta(q.chapter);
+  const diffMeta = DIFF_LABELS[q.diff] || DIFF_LABELS.medium;
+  const userAns = ex.answers[idx];
+  const isFlagged = !!ex.flagged[idx];
+  const answeredCount = Object.keys(ex.answers).length;
+  const isPracticeRevealed = ex.mode === 'practice' && userAns !== undefined;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  root.innerHTML = `
+    <div class="space-y-5 fade-in">
+      <!-- Top Exam Status Bar -->
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-teal-700">${ex.mode === 'practice' ? 'وضع التدريب الفوري' : 'وضع الاختبار النهائي'}</div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${ex.title}</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          ${ex.mode === 'exam' ? `
+            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl">
+              <i data-lucide="clock" class="w-4 h-4 text-slate-600"></i>
+              <span id="exam-timer-display" class="font-mono font-extrabold text-sm text-slate-900">${formatTime(ex.secondsLeft)}</span>
+              <button id="pause-timer-btn" class="text-xs font-bold text-slate-500 hover:text-slate-900 px-1" title="إيقاف/استئناف">
+                ${ex.paused ? 'استئناف' : 'إيقاف'}
+              </button>
+            </div>
+          ` : ''}
+          <div class="bg-blue-50 text-blue-800 px-3 py-1.5 rounded-xl text-xs font-bold">
+            تم حل ${answeredCount} / ${ex.questions.length}
+          </div>
+          <button id="submit-exam-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>تسليم وإنهاء</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Grid: Question + Navigator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Area -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="glass-card rounded-2xl p-5 sm:p-7">
+            <!-- Question Meta Badges -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-[#0f294a] text-white text-xs font-extrabold">سؤال ${idx + 1} من ${ex.questions.length}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${ch.nameAr}</span>
+                <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${diffMeta.badge}">${diffMeta.ar}</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${q.source === 'dynamic' ? 'bg-purple-50 text-purple-700 border border-purple-200' : 'bg-sky-50 text-sky-700 border border-sky-200'}">
+                  ${q.source === 'dynamic' ? 'مولّد ذكي' : 'بنك معتمد'}
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="toggle-scratch-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1 ${state.showScratchpad ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                  <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+                  <span>مسودة</span>
+                </button>
+                <button id="flag-q-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1 ${isFlagged ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                  <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+                  <span>${isFlagged ? 'مميز للمراجعة' : 'تمييز'}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Prompt (LTR Math) -->
+            <div id="question-prompt-box" class="ltr-math text-base sm:text-lg leading-relaxed mb-6 overflow-x-auto py-1">
+              <span class="font-bold text-slate-400 mr-2">Q${idx + 1}.</span>${formatBold(q.prompt)}
+            </div>
+
+            <!-- Options (A-D) -->
+            <div class="space-y-3">
+              ${q.options.map((opt, oIdx) => {
+                let cls = 'bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/40';
+                let badgeCls = 'bg-slate-100 text-slate-700';
+                if (isPracticeRevealed) {
+                  if (oIdx === q.answer) {
+                    cls = 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-500 correct-choice';
+                    badgeCls = 'bg-emerald-600 text-white';
+                  } else if (oIdx === userAns) {
+                    cls = 'bg-rose-50 border-rose-400 ring-1 ring-rose-400 wrong-choice';
+                    badgeCls = 'bg-rose-600 text-white';
+                  }
+                } else if (userAns === oIdx) {
+                  cls = 'bg-blue-50 border-[#0f294a] ring-1 ring-[#0f294a] selected';
+                  badgeCls = 'bg-[#0f294a] text-white';
+                }
+                return `
+                  <button data-choose-opt="${oIdx}" class="choice-btn w-full p-4 rounded-xl border-2 transition flex items-center gap-4 text-left ltr-math ${cls}">
+                    <span class="w-8 h-8 rounded-lg font-extrabold text-sm flex items-center justify-center shrink-0 ${badgeCls}">${letters[oIdx]}</span>
+                    <span class="flex-1 overflow-x-auto text-sm sm:text-base">${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Practice Mode Instant Arabic Explanation -->
+            ${isPracticeRevealed ? `
+              <div class="mt-6 p-4 rounded-xl border ${userAns === q.answer ? 'bg-emerald-50/80 border-emerald-200' : 'bg-amber-50/80 border-amber-200'}">
+                <div class="font-extrabold text-sm mb-1.5 flex items-center gap-2 ${userAns === q.answer ? 'text-emerald-800' : 'text-amber-900'}">
+                  <i data-lucide="${userAns === q.answer ? 'check-circle' : 'info'}" class="w-4 h-4"></i>
+                  <span>${userAns === q.answer ? 'إجابة صحيحة! أحسنت' : `الإجابة الصحيحة هي (${letters[q.answer]})`} — خطوات الحل:</span>
+                </div>
+                <p class="text-sm text-slate-800 leading-relaxed">${q.explanationAr}</p>
+              </div>
+            ` : ''}
+
+            <!-- Optional Scratchpad -->
+            ${state.showScratchpad ? `
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <label class="block text-xs font-bold text-slate-500 mb-1.5">مسودة الحل السريعة (للتدوين المؤقت):</label>
+                <textarea id="scratchpad-input" rows="3" placeholder="اكتب خطواتك أو أرقامك هنا..." class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:outline-none focus:border-teal-600 bg-slate-50">${state.scratchText}</textarea>
+              </div>
+            ` : ''}
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center justify-between gap-3 mt-7 pt-5 border-t border-slate-100">
+              <button id="prev-q-btn" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition flex items-center gap-1.5">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                <span>السابق</span>
+              </button>
+              <span class="text-xs text-slate-400 hidden sm:inline">تلميح: استخدم الأسهم أو المفاتيح 1–4 للاختيار</span>
+              ${idx < ex.questions.length - 1 ? `
+                <button id="next-q-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0f294a] hover:bg-[#173b66] text-white transition flex items-center gap-1.5">
+                  <span>التالي</span>
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+              ` : `
+                <button id="finish-last-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition flex items-center gap-1.5">
+                  <span>تسليم الاختبار</span>
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar: 20-Question Navigator -->
+        <aside class="lg:col-span-4 glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-slate-800">خريطة الأسئلة (1 – ${ex.questions.length})</h3>
+            <span class="text-xs text-slate-500">${Math.round((answeredCount / ex.questions.length) * 100)}%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-4">
+            <div class="h-full bg-teal-600 transition-all" style="width: ${(answeredCount / ex.questions.length) * 100}%"></div>
+          </div>
+
+          <div class="grid grid-cols-5 gap-2 mb-4">
+            ${ex.questions.map((item, i) => {
+              const ans = ex.answers[i];
+              const flg = ex.flagged[i];
+              let btnCls = 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+              if (ex.mode === 'practice' && ans !== undefined) {
+                btnCls = ans === item.answer
+                  ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                  : 'bg-rose-100 text-rose-800 border-rose-300';
+              } else if (ans !== undefined) {
+                btnCls = 'bg-blue-100 text-blue-900 border-blue-300';
+              }
+              if (i === idx) btnCls += ' ring-2 ring-[#0f294a] font-extrabold';
+              return `
+                <button data-jump-q="${i}" class="relative h-10 rounded-xl border text-xs font-bold transition ${btnCls}">
+                  ${i + 1}
+                  ${flg ? '<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-500"></span>' : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 pt-3 border-t border-slate-100">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-100 border border-blue-300"></span> مجاب</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> غير مجاب</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> مميز للمراجعة</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  `;
+
+  renderMath(root);
+
+  root.querySelectorAll('[data-choose-opt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ex.answers[idx] = Number(btn.getAttribute('data-choose-opt'));
+      render();
+    });
+  });
+
+  root.querySelectorAll('[data-jump-q]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ex.currentIndex = Number(btn.getAttribute('data-jump-q'));
+      render();
+    });
+  });
+
+  document.getElementById('flag-q-btn').addEventListener('click', () => {
+    ex.flagged[idx] = !ex.flagged[idx];
+    render();
+  });
+
+  document.getElementById('toggle-scratch-btn').addEventListener('click', () => {
+    state.showScratchpad = !state.showScratchpad;
+    render();
+  });
+
+  const scratchInput = document.getElementById('scratchpad-input');
+  if (scratchInput) {
+    scratchInput.addEventListener('input', (e) => { state.scratchText = e.target.value; });
+  }
+
+  const pauseBtn = document.getElementById('pause-timer-btn');
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      ex.paused = !ex.paused;
+      render();
+    });
+  }
+
+  document.getElementById('prev-q-btn').addEventListener('click', () => {
+    if (ex.currentIndex > 0) { ex.currentIndex--; render(); }
+  });
+  const nextBtn = document.getElementById('next-q-btn');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => { ex.currentIndex++; render(); });
+  }
+
+  const triggerSubmit = () => {
+    const unanswered = ex.questions.length - Object.keys(ex.answers).length;
+    const msg = unanswered > 0
+      ? `تبقّى لديك ${unanswered} سؤالاً بدون إجابة. هل أنت متأكد من رغبتك في تسليم الاختبار الآن وعرض النتيجة والشرح؟`
+      : 'لقد أجبت على جميع الأسئلة (20/20). هل تريد تسليم الاختبار وعرض النتيجة التفصيلية؟';
+    openModal('تسليم الاختبار النهائي', msg, submitExam);
+  };
+  document.getElementById('submit-exam-btn').addEventListener('click', triggerSubmit);
+  const finishLast = document.getElementById('finish-last-btn');
+  if (finishLast) finishLast.addEventListener('click', triggerSubmit);
+}
+
+// ---------- RESULTS & ANALYTICS VIEW ----------
+function renderResults(root) {
+  if (!state.lastResult) { state.view = 'home'; render(); return; }
+  const { record, questions, answers } = state.lastResult;
+  const letters = ['A', 'B', 'C', 'D'];
+  const grade = record.percent >= 90 ? { t: 'ممتاز (A+)', c: 'text-emerald-600' }
+    : record.percent >= 80 ? { t: 'جيد جداً (B+)', c: 'text-teal-600' }
+    : record.percent >= 65 ? { t: 'جيد (C+)', c: 'text-amber-600' }
+    : { t: 'يحتاج مراجعة إضافية', c: 'text-rose-600' };
+
+  const filtered = questions.map((q, i) => ({ q, i, userAns: answers[i], isCorrect: answers[i] === q.answer }))
+    .filter(item => {
+      if (state.reviewFilter === 'wrong') return !item.isCorrect;
+      if (state.reviewFilter === 'correct') return item.isCorrect;
+      return true;
+    });
+
+  root.innerHTML = `
+    <div class="space-y-6 fade-in">
+      <!-- Score & Chart Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-400 mb-1">نتيجة الاختبار</div>
+            <h2 class="text-lg font-extrabold text-slate-900 mb-4">${record.title}</h2>
+            <div class="flex items-baseline gap-3 mb-2">
+              <span class="text-5xl font-extrabold text-[#0f294a]">${record.score}<span class="text-2xl text-slate-400">/${record.total}</span></span>
+              <span class="text-2xl font-extrabold ${grade.c}">${record.percent}%</span>
+            </div>
+            <div class="text-sm font-bold ${grade.c} mb-4">${grade.t}</div>
+            <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <div><span class="text-slate-400 block">الوقت المستغرق</span><strong class="text-slate-800 font-bold">${formatTime(record.elapsed)}</strong></div>
+              <div><span class="text-slate-400 block">الإجابات الخاطئة</span><strong class="text-rose-600 font-bold">${record.total - record.score} سؤال</strong></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-slate-100">
+            <button id="res-new-dyn-btn" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition">اختبار متجدد جديد (20 سؤالاً)</button>
+            <button id="res-home-btn" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">الرئيسية</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6">
+          <h3 class="text-sm font-extrabold text-slate-800 mb-3">تحليل الأداء حسب فصول المنهج (1 – 6)</h3>
+          <div class="relative h-60">
+            <canvas id="chapter-perf-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Section -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-lg font-extrabold text-slate-900">مراجعة الأسئلة والشرح التفصيلي بالعربية</h3>
+          <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
+            <button data-rev-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.reviewFilter === 'all' ? 'bg-[#0f294a] text-white' : 'text-slate-600 hover:bg-slate-100'}">الكل (${questions.length})</button>
+            <button data-rev-filter="wrong" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.reviewFilter === 'wrong' ? 'bg-rose-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">الأخطاء (${record.total - record.score})</button>
+            <button data-rev-filter="correct" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.reviewFilter === 'correct' ? 'bg-emerald-600 text-white' : 'text-slate-600 hover:bg-slate-100'}">الصحيحة (${record.score})</button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          ${filtered.length === 0 ? `
+            <div class="glass-card rounded-2xl p-8 text-center text-slate-500 font-semibold">لا توجد أسئلة ضمن هذا التصفية.</div>
+          ` : filtered.map(({ q, i, userAns, isCorrect }) => `
+            <div class="glass-card rounded-2xl p-5 border-r-4 ${isCorrect ? 'border-r-emerald-500' : 'border-r-rose-500'}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                    ${isCorrect ? 'صحيح ✓' : 'خطأ ✗'} — سؤال ${i + 1}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500">${getChapterMeta(q.chapter).nameAr}</span>
+                </div>
+                <span class="text-xs text-slate-400">
+                  إجابتك: <strong>${userAns !== undefined ? letters[userAns] : 'لم تُجب'}</strong> • الصحيح: <strong class="text-emerald-700">${letters[q.answer]}</strong>
+                </span>
+              </div>
+              <div class="ltr-math text-sm sm:text-base mb-3 overflow-x-auto">${formatBold(q.prompt)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+                ${q.options.map((opt, oi) => {
+                  const style = oi === q.answer
+                    ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold'
+                    : (oi === userAns ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-600');
+                  return `<div class="ltr-math p-2.5 rounded-lg border text-xs sm:text-sm overflow-x-auto"><strong>(${letters[oi]})</strong> ${opt}</div>`.replace('border ', `border ${style} `);
+                }).join('')}
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 text-xs sm:text-sm text-slate-700 border border-slate-200/70">
+                <strong class="text-[#0f294a]">الشرح:</strong> ${q.explanationAr}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    </div>
+  `;
+
+  renderMath(root);
+
+  // Render Chart.js
+  if (state.chartInstance) { state.chartInstance.destroy(); state.chartInstance = null; }
+  const ctx = document.getElementById('chapter-perf-chart');
+  if (ctx && typeof Chart !== 'undefined') {
+    const labels = CHAPTERS.map(c => `فصل ${c.id}`);
+    const values = CHAPTERS.map(c => {
+      const st = record.byChapter[c.id];
+      return st && st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+    });
+    state.chartInstance = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'نسبة الإتقان %',
+          data: values,
+          backgroundColor: CHAPTERS.map(c => c.color + 'cc'),
+          borderRadius: 8,
+          maxBarThickness: 44
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } }
+        },
+        plugins: { legend: { display: false } }
+      }
+    });
+  }
+
+  document.getElementById('res-new-dyn-btn').addEventListener('click', () => startDynamicFinalExam('exam'));
+  document.getElementById('res-home-btn').addEventListener('click', () => { state.view = 'home'; render(); });
+  root.querySelectorAll('[data-rev-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.reviewFilter = btn.getAttribute('data-rev-filter');
+      render();
+    });
+  });
+}
+
+// ---------- QUICK RANDOM QUESTION GENERATOR VIEW ----------
+function renderQuick(root) {
+  if (!state.quick.currentQ) {
+    const chList = state.quick.chapter === 'all' ? [1,2,3,4,5,6] : [Number(state.quick.chapter)];
+    state.quick.currentQ = generateDynamicQuestion(chList, state.quick.diff);
+  }
+  const q = state.quick.currentQ;
+  const sel = state.quick.selected;
+  const letters = ['A', 'B', 'C', 'D'];
+  const ch = getChapterMeta(q.chapter);
+  const diffMeta = DIFF_LABELS[q.diff] || DIFF_LABELS.medium;
+
+  root.innerHTML = `
+    <div class="max-w-3xl mx-auto space-y-5 fade-in">
+      <!-- Controls & Streak Bar -->
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="quick-ch-select" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:border-teal-600">
+            <option value="all" ${state.quick.chapter === 'all' ? 'selected' : ''}>كل الفصول (1–6 بدون لاقرانج)</option>
+            ${CHAPTERS.map(c => `<option value="${c.id}" ${String(state.quick.chapter) === String(c.id) ? 'selected' : ''}>${c.nameAr}</option>`).join('')}
+          </select>
+          <select id="quick-diff-select" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-slate-700 focus:outline-none focus:border-teal-600">
+            <option value="all" ${state.quick.diff === 'all' ? 'selected' : ''}>كل المستويات</option>
+            <option value="easy" ${state.quick.diff === 'easy' ? 'selected' : ''}>سهل</option>
+            <option value="medium" ${state.quick.diff === 'medium' ? 'selected' : ''}>متوسط</option>
+            <option value="hard" ${state.quick.diff === 'hard' ? 'selected' : ''}>صعب</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs font-bold">
+          <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">🔥 السلسلة: ${state.quick.streak}</span>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">✓ ${state.quick.correct}/${state.quick.solved}</span>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold">مولّد أسئلة فوري</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${ch.nameAr}</span>
+            <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${diffMeta.badge}">${diffMeta.ar}</span>
+          </div>
+          <button id="quick-new-btn-top" class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>سؤال جديد</span>
+          </button>
+        </div>
+
+        <div class="ltr-math text-base sm:text-lg leading-relaxed mb-6 overflow-x-auto py-1">
+          ${formatBold(q.prompt)}
+        </div>
+
+        <div class="space-y-3">
+          ${q.options.map((opt, oi) => {
+            let cls = 'bg-white border-slate-200 hover:border-teal-500 hover:bg-teal-50/40';
+            let bCls = 'bg-slate-100 text-slate-700';
+            if (sel !== null) {
+              if (oi === q.answer) {
+                cls = 'bg-emerald-50 border-emerald-500 ring-1 ring-emerald-500 correct-choice';
+                bCls = 'bg-emerald-600 text-white';
+              } else if (oi === sel) {
+                cls = 'bg-rose-50 border-rose-400 ring-1 ring-rose-400 wrong-choice';
+                bCls = 'bg-rose-600 text-white';
+              }
+            }
+            return `
+              <button data-quick-opt="${oi}" ${sel !== null ? 'disabled' : ''} class="choice-btn w-full p-4 rounded-xl border-2 transition flex items-center gap-4 text-left ltr-math ${cls}">
+                <span class="w-8 h-8 rounded-lg font-extrabold text-sm flex items-center justify-center shrink-0 ${bCls}">${letters[oi]}</span>
+                <span class="flex-1 overflow-x-auto text-sm sm:text-base">${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${sel !== null ? `
+          <div class="mt-6 p-4 rounded-xl border ${sel === q.answer ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}">
+            <div class="font-extrabold text-sm mb-1.5 ${sel === q.answer ? 'text-emerald-800' : 'text-amber-900'}">
+              ${sel === q.answer ? 'إجابة صحيحة! ممتاز 🎉' : `الإجابة الصحيحة هي (${letters[q.answer]})`}
+            </div>
+            <p class="text-sm text-slate-800 leading-relaxed">${q.explanationAr}</p>
+          </div>
+          <div class="mt-5 flex justify-end">
+            <button id="quick-next-btn" class="px-6 py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b66] text-white text-sm font-bold transition flex items-center gap-2">
+              <span>توليد السؤال التالي</span>
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+
+  renderMath(root);
+
+  const nextQuick = () => {
+    const chList = state.quick.chapter === 'all' ? [1,2,3,4,5,6] : [Number(state.quick.chapter)];
+    state.quick.currentQ = generateDynamicQuestion(chList, state.quick.diff);
+    state.quick.selected = null;
+    render();
+  };
+
+  document.getElementById('quick-ch-select').addEventListener('change', e => {
+    state.quick.chapter = e.target.value;
+    nextQuick();
+  });
+  document.getElementById('quick-diff-select').addEventListener('change', e => {
+    state.quick.diff = e.target.value;
+    nextQuick();
+  });
+  document.getElementById('quick-new-btn-top').addEventListener('click', nextQuick);
+  const nextBtn = document.getElementById('quick-next-btn');
+  if (nextBtn) nextBtn.addEventListener('click', nextQuick);
+
+  root.querySelectorAll('[data-quick-opt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.quick.selected !== null) return;
+      const choice = Number(btn.getAttribute('data-quick-opt'));
+      state.quick.selected = choice;
+      state.quick.solved++;
+      if (choice === q.answer) {
+        state.quick.correct++;
+        state.quick.streak++;
+      } else {
+        state.quick.streak = 0;
+      }
+      render();
+    });
+  });
+}
+
+// ---------- HISTORY VIEW ----------
+function renderHistory(root) {
+  const hist = state.history;
+  const avg = hist.length ? Math.round(hist.reduce((s, h) => s + h.percent, 0) / hist.length) : 0;
+  const best = hist.length ? Math.max(...hist.map(h => h.percent)) : 0;
+
+  root.innerHTML = `
+    <div class="space-y-6 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">سجل محاولات الاختبارات</h2>
+          <p class="text-sm text-slate-500">يتم حفظ نتائجك تلقائياً في المتصفح لمتابعة تقدمك في ريض 107.</p>
+        </div>
+        ${hist.length ? `<button id="clear-history-btn" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">مسح السجل</button>` : ''}
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs font-bold text-slate-400">عدد الاختبارات المكتملة</div>
+          <div class="text-3xl font-extrabold text-[#0f294a] mt-1">${hist.length}</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs font-bold text-slate-400">متوسط الدرجات</div>
+          <div class="text-3xl font-extrabold text-teal-700 mt-1">${avg}%</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <div class="text-xs font-bold text-slate-400">أعلى درجة محققة</div>
+          <div class="text-3xl font-extrabold text-emerald-600 mt-1">${best}%</div>
+        </div>
+      </div>
+
+      ${hist.length === 0 ? `
+        <div class="glass-card rounded-2xl p-10 text-center">
+          <p class="text-slate-500 font-semibold mb-4">لم تقم بأي اختبار بعد. ابدأ الآن بأحد الاختبارات البنكية المعتمدة أو المولّد الذكي!</p>
+          <button id="hist-start-btn" class="px-5 py-2.5 rounded-xl bg-[#0f294a] text-white text-sm font-bold">الانتقال للاختبارات</button>
+        </div>
+      ` : `
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right">
+              <thead class="bg-slate-50 text-slate-500 text-xs border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4 font-bold">الاختبار</th>
+                  <th class="py-3 px-4 font-bold">الوضع</th>
+                  <th class="py-3 px-4 font-bold">الدرجة</th>
+                  <th class="py-3 px-4 font-bold">الوقت</th>
+                  <th class="py-3 px-4 font-bold">التاريخ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${hist.map(h => `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="py-3 px-4 font-bold text-slate-800">${h.title}</td>
+                    <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-semibold">${h.mode === 'practice' ? 'تدريب' : 'امتحان'}</span></td>
+                    <td class="py-3 px-4 font-extrabold ${h.percent >= 80 ? 'text-emerald-600' : h.percent >= 60 ? 'text-amber-600' : 'text-rose-600'}">${h.score}/${h.total} (${h.percent}%)</td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-600">${formatTime(h.elapsed)}</td>
+                    <td class="py-3 px-4 text-xs text-slate-400">${h.dateStr}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `}
+    </div>
+  `;
+
+  const startBtn = document.getElementById('hist-start-btn');
+  if (startBtn) startBtn.addEventListener('click', () => { state.view = 'home'; render(); });
+  const clearBtn = document.getElementById('clear-history-btn');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      openModal('مسح سجل الاختبارات', 'هل تريد حذف جميع المحاولات السابقة المحفوظة في المتصفح؟', () => {
+        state.history = [];
+        saveHistory([]);
+        showToast('تم مسح السجل بنجاح.');
+        render();
+      }, 'نعم، مسح السجل');
+    });
+  }
+}
+
+// ============================================================================
+// 9. GLOBAL NAVIGATION & KEYBOARD SHORTCUTS
+// ============================================================================
+document.getElementById('nav-brand-btn').addEventListener('click', () => {
+  stopTimer();
+  state.view = 'home';
+  render();
+});
+
+document.querySelectorAll('.nav-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.getAttribute('data-nav');
+    if (state.view === 'exam' && target !== 'exam') {
+      openModal('مغادرة الاختبار الحالي', 'هل تريد مغادرة الاختبار الحالي؟ لن يتم حفظ إجاباتك الحالية إلا بعد التسليم.', () => {
+        stopTimer();
+        state.view = target;
+        if (target === 'quick' && !state.quick.currentQ) state.quick.currentQ = generateDynamicQuestion();
+        render();
+      }, 'نعم، مغادرة');
+      return;
+    }
+    state.view = target;
+    if (target === 'quick' && !state.quick.currentQ) state.quick.currentQ = generateDynamicQuestion();
+    render();
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+  if (state.view === 'exam' && state.exam) {
+    const ex = state.exam;
+    if (['1', '2', '3', '4'].includes(e.key)) {
+      ex.answers[ex.currentIndex] = Number(e.key) - 1;
+      render();
+    } else if (e.key === 'ArrowLeft' && ex.currentIndex < ex.questions.length - 1) {
+      ex.currentIndex++; render();
+    } else if (e.key === 'ArrowRight' && ex.currentIndex > 0) {
+      ex.currentIndex--; render();
+    }
+  }
+});
+
+// Initial render
+window.addEventListener('DOMContentLoaded', () => {
+  render();
+});
+</script>
+</body>
+</html>
